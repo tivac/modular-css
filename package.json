@@ -60,7 +60,7 @@
     "rollup-plugin-polyfill-node": "^0.13.0",
     "rollup-plugin-svelte": "^7.2.3",
     "shelljs": "^0.10.0",
-    "sugarss": "^5.0.1",
+    "sugarss": "^5.0.2",
     "svelte": "^5.55.9",
     "vite": "^8.2.4"
   },
