@@ -1,5 +1,11 @@
 # Change Log
 
+## 29.3.3
+
+### Patch Changes
+
+- [`c2145e6`](https://github.com/tivac/modular-css/commit/c2145e6c9111f00c9e64884e163a18479b131794) Thanks [@tivac](https://github.com/tivac)! - Remove unused dependency
+
 ## 29.3.2
 
 ### Patch Changes
