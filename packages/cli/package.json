@@ -4,11 +4,11 @@
   "description": "CLI for modular-css",
   "main": "./cli.js",
   "bin": {
-    "modular-css": "./cli.js"
+    "modular-css": "cli.js"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tivac/modular-css.git",
+    "url": "git+https://github.com/tivac/modular-css.git",
     "directory": "packages/cli"
   },
   "bugs": {

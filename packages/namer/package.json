@@ -5,7 +5,7 @@
   "main": "namer.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tivac/modular-css.git",
+    "url": "git+https://github.com/tivac/modular-css.git",
     "directory": "packages/namer"
   },
   "author": "Pat Cavit <npm@patcavit.com>",

@@ -5,7 +5,7 @@
   "main": "./rewriter.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tivac/modular-css.git",
+    "url": "git+https://github.com/tivac/modular-css.git",
     "directory": "packages/rollup-rewriter"
   },
   "bugs": {
