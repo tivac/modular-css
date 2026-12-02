@@ -25,7 +25,6 @@
   ],
   "dependencies": {
     "dependency-graph": "^1.0.0",
-    "escape-string-regexp": "^4.0.0",
     "postcss-selector-parser": "^7.1.6",
     "postcss-url": "^10.1.4",
     "postcss-value-parser": "^4.0.0",
