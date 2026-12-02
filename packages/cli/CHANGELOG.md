@@ -1,5 +1,13 @@
 # Change Log
 
+## 29.0.10
+
+### Patch Changes
+
+- Updated dependencies [[`c2145e6`](https://github.com/tivac/modular-css/commit/c2145e6c9111f00c9e64884e163a18479b131794)]:
+  - @modular-css/processor@29.3.3
+  - @modular-css/glob@29.0.10
+
 ## 29.0.9
 
 ### Patch Changes
