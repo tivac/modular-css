@@ -18,7 +18,7 @@ Someday it might even validate things for you, but that's a trickier proposition
 
 ## Usage
 
-Inside your [stylelint config](https://stylelint.io/user-guide/configuration/) you'll specify an [`extends`](https://stylelint.io/user-guide/configuration/#extends) property pointing to this package.
+Inside your [stylelint config](https://stylelint.io/user-guide/configure/) you'll specify an [`extends`](https://stylelint.io/user-guide/configure/#extends) property pointing to this package.
 
 ```js
 {
