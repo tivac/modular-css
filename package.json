@@ -44,7 +44,7 @@
     "baseline-browser-mapping": "^2.9.19",
     "cli-tester": "2.0.0",
     "codemirror": "^5.65.21",
-    "cssnano": "^7.1.2",
+    "cssnano": "^10.1.1",
     "debounce": "^3.0.0",
     "dedent": "^1.7.1",
     "eslint": "^10.14.0",
