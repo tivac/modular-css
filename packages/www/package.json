@@ -19,6 +19,7 @@
     }
   },
   "scripts": {
+    "prepare": "svelte-kit sync",
     "start": "vite dev",
     "build": "vite build",
     "package": "vite package",
