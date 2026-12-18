@@ -2,6 +2,7 @@
   "name": "@modular-css/test-utils",
   "version": "28.1.3",
   "private": true,
+  "type": "module",
   "description": "Test utilities for modular-css",
   "main": "compare.js",
   "author": "Pat Cavit <npm@patcavit.com>",

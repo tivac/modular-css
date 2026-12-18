@@ -1,7 +1,7 @@
 const root = process.cwd().replace(/\\/g, "/");
 const safe = "<ROOT-DIR>";
 
-const stringSerializer = [ (value) => {
+export const stringSerializer = [ (value) => {
     if(typeof value !== "string") {
        value = JSON.stringify(value, null, 2); 
     }
@@ -11,7 +11,7 @@ const stringSerializer = [ (value) => {
     return value;
 } ];
 
-const rollupSerializer = [ (value) => {
+export const rollupSerializer = [ (value) => {
     let out = [];
 
     for(const key in value) {
@@ -20,8 +20,3 @@ const rollupSerializer = [ (value) => {
 
     return out.join("\n");
 } ];
-
-module.exports = {
-    stringSerializer,
-    rollupSerializer,
-};

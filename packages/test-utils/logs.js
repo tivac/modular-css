@@ -1,11 +1,12 @@
-const path = require("path");
-const { spyOn } = require("nanospy");
+import path from "node:path";
 
-const relative = require("./relative.js");
+import { spyOn } from "nanospy";
 
-const logSpy = (method = "log") => spyOn(global.console, method, () => { /* NO-OP */ });
+import { relative } from "./relative.js";
 
-const logSpyCalls = (spy) => {
+export const logSpy = (method = "log") => spyOn(global.console, method, () => { /* NO-OP */ });
+
+export const logSpyCalls = (spy) => {
     if(!spy || !spy.calls) {
         throw new Error(`Invalid spy passed to logSpyCalls()`);
     }
@@ -25,9 +26,4 @@ const logSpyCalls = (spy) => {
                 .join("\n");
         })
     );
-};
-
-module.exports = {
-    logSpy,
-    logSpyCalls,
 };

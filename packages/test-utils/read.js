@@ -1,8 +1,6 @@
-"use strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
-var fs = require("fs"),
-    path = require("path");
-
-module.exports = (cwd) =>
+export const reader = (cwd) =>
     (name) =>
-        fs.readFileSync(path.join(cwd, "./output", name), "utf8");
+        readFileSync(path.join(cwd, "./output", name), "utf8");

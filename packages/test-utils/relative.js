@@ -1,13 +1,11 @@
-"use strict";
-
-const path = require("path");
+import path from "node:path";
 
 const sepRegex = /\\/g;
 
 // Get a relative version of an absolute path w/ cross-platform/URL-friendly
 // directory separators
-module.exports = function(files) {
-    var cwd = process.cwd();
+export const relative = (files) => {
+    const cwd = process.cwd();
 
     if(!Array.isArray(files)) {
         files = [ files ];

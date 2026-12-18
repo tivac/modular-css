@@ -1,4 +1,2 @@
-"use strict";
-
 // Super simple namer fn for testing
-module.exports = (file, selector) => `mc_${selector}`;
+export const namer = (file, selector) => `mc_${selector}`;

@@ -1,6 +1,4 @@
-"use strict";
+import path from "node:path";
 
-var path = require("path");
-
-module.exports = (prefix) =>
+export const withPrefix = (prefix) =>
     (str) => path.join(prefix, str);

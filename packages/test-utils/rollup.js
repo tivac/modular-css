@@ -1,4 +1,4 @@
-const rollupBundle = ({ output }, { asset = true, code = true } = false) => {
+export const rollupBundle = ({ output }, { asset = true, code = true } = false) => {
     const things = new Map();
     
     output.forEach(({ code : sourcecode, type, fileName, source }) => {
@@ -22,8 +22,4 @@ const rollupBundle = ({ output }, { asset = true, code = true } = false) => {
     });
 
     return out;
-};
-
-module.exports = {
-    rollupBundle,
 };
