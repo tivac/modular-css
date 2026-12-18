@@ -1,13 +1,16 @@
-const { describe, it } = require("node:test");
+import { describe, it } from "node:test";
 
-const { rollup } = require("rollup");
+import { rollup } from "rollup";
 
-const Processor = require("@modular-css/processor");
+import { Processor } from "@modular-css/processor";
 
-const namer = require("@modular-css/test-utils/namer.js");
+import { namer } from "@modular-css/test-utils/namer.js";
+import { withPrefix } from "@modular-css/test-utils/prefix.js";
+import { rollupBundle } from "@modular-css/test-utils/rollup.js";
 
-const plugin = require("../rollup.js");
-const { rollupBundle } = require("@modular-css/test-utils/rollup.js");
+import { modularCss as plugin } from "../rollup.js";
+
+const prefix = withPrefix(import.meta.dirname);
 
 function error(root) {
     throw root.error("boom");
@@ -32,8 +35,8 @@ describe("/rollup.js code splitting", () => {
     it("should support splitting up CSS files", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/simple.js"),
-                require.resolve("./specimens/dependencies.js"),
+                prefix("./specimens/simple.js"),
+                prefix("./specimens/dependencies.js"),
             ],
 
             plugins : [
@@ -58,8 +61,8 @@ describe("/rollup.js code splitting", () => {
     it("should correctly chunk up CSS files", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/css-dependencies/a.js"),
-                require.resolve("./specimens/css-dependencies/b.js"),
+                prefix("./specimens/css-dependencies/a.js"),
+                prefix("./specimens/css-dependencies/b.js"),
             ],
 
             plugins : [
@@ -84,8 +87,8 @@ describe("/rollup.js code splitting", () => {
     it("should support outputting metadata about CSS dependencies", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/metadata/a.js"),
-                require.resolve("./specimens/metadata/b.js"),
+                prefix("./specimens/metadata/a.js"),
+                prefix("./specimens/metadata/b.js"),
             ],
 
             plugins : [
@@ -116,8 +119,8 @@ describe("/rollup.js code splitting", () => {
 
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/metadata/a.js"),
-                require.resolve("./specimens/metadata/b.js"),
+                prefix("./specimens/metadata/a.js"),
+                prefix("./specimens/metadata/b.js"),
             ],
 
             plugins : [
@@ -145,8 +148,8 @@ describe("/rollup.js code splitting", () => {
     it("should support outputting metadata about CSS dependencies to a named file", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/metadata/a.js"),
-                require.resolve("./specimens/metadata/b.js"),
+                prefix("./specimens/metadata/a.js"),
+                prefix("./specimens/metadata/b.js"),
             ],
 
             plugins : [
@@ -173,8 +176,8 @@ describe("/rollup.js code splitting", () => {
     it("should support splitting up CSS files w/ shared assets", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/css-chunks/a.js"),
-                require.resolve("./specimens/css-chunks/b.js"),
+                prefix("./specimens/css-chunks/a.js"),
+                prefix("./specimens/css-chunks/b.js"),
             ],
 
             plugins : [
@@ -199,8 +202,8 @@ describe("/rollup.js code splitting", () => {
     it("shouldn't put bundle-specific CSS in common.css", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/common-splitting/a.js"),
-                require.resolve("./specimens/common-splitting/c.js"),
+                prefix("./specimens/common-splitting/a.js"),
+                prefix("./specimens/common-splitting/c.js"),
             ],
 
             plugins : [
@@ -225,8 +228,8 @@ describe("/rollup.js code splitting", () => {
     it("should support dynamic imports", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/dynamic-imports/a.js"),
-                require.resolve("./specimens/dynamic-imports/b.js"),
+                prefix("./specimens/dynamic-imports/a.js"),
+                prefix("./specimens/dynamic-imports/b.js"),
             ],
 
             plugins : [
@@ -251,7 +254,7 @@ describe("/rollup.js code splitting", () => {
     it("shouldn't break when dynamic imports are tree-shaken away (rollup/rollup#2659)", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/stripped-dynamic-imports/a.js"),
+                prefix("./specimens/stripped-dynamic-imports/a.js"),
             ],
 
             plugins : [
@@ -276,8 +279,8 @@ describe("/rollup.js code splitting", () => {
     it("should output only 1 JSON file", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/simple.js"),
-                require.resolve("./specimens/dependencies.js"),
+                prefix("./specimens/simple.js"),
+                prefix("./specimens/dependencies.js"),
             ],
 
             plugins : [
@@ -304,7 +307,7 @@ describe("/rollup.js code splitting", () => {
     it("shouldn't use entry hashes as part of the CSS file names", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/simple.js"),
+                prefix("./specimens/simple.js"),
             ],
 
             plugins : [
@@ -332,8 +335,8 @@ describe("/rollup.js code splitting", () => {
         it(`should support deduping names via rollup (${name})`, async (t) => {
             const bundle = await rollup({
                 input : [
-                    require.resolve("./specimens/multiple-chunks/a.js"),
-                    require.resolve("./specimens/multiple-chunks/b.js"),
+                    prefix("./specimens/multiple-chunks/a.js"),
+                    prefix("./specimens/multiple-chunks/b.js"),
                 ],
 
                 plugins : [
@@ -370,8 +373,8 @@ describe("/rollup.js code splitting", () => {
             },
 
             input : [
-                require.resolve("./specimens/circular-dependencies/a.js"),
-                require.resolve("./specimens/circular-dependencies/b.js"),
+                prefix("./specimens/circular-dependencies/a.js"),
+                prefix("./specimens/circular-dependencies/b.js"),
             ],
 
             plugins : [

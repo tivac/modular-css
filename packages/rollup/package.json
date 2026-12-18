@@ -2,6 +2,7 @@
   "name": "@modular-css/rollup",
   "version": "29.1.8",
   "description": "Add modular-css support to rollup",
+  "type": "module",
   "main": "./rollup.js",
   "repository": {
     "type": "git",

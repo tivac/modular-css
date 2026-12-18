@@ -1,23 +1,27 @@
-const { describe, it } = require("node:test");
+import fs from "node:fs";
+import { describe, it } from "node:test";
 
-const { rollup } = require("rollup");
+import { rollup } from "rollup";
 
-const dedent = require("dedent");
-const shell = require("shelljs");
-const cssnano = require("cssnano");
-const files = require("rollup-plugin-hypothetical");
+import dedent from "dedent";
+import shell from "shelljs";
+import cssnano from "cssnano";
+import files from "rollup-plugin-hypothetical";
 
-const read = require("@modular-css/test-utils/read.js")(__dirname);
-const prefix = require("@modular-css/test-utils/prefix.js")(__dirname);
-const namer = require("@modular-css/test-utils/namer.js");
-const { logSpy, logSpyCalls } = require("@modular-css/test-utils/logs.js");
-const { rollupBundle } = require("@modular-css/test-utils/rollup.js");
-const relative = require("@modular-css/test-utils/relative.js");
-const { stringSerializer, rollupSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import { reader } from "@modular-css/test-utils/read.js";
+import { withPrefix } from "@modular-css/test-utils/prefix.js";
+import { namer } from "@modular-css/test-utils/namer.js";
+import { logSpy, logSpyCalls } from "@modular-css/test-utils/logs.js";
+import { rollupBundle } from "@modular-css/test-utils/rollup.js";
+import { relative } from "@modular-css/test-utils/relative.js";
+import { stringSerializer, rollupSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const Processor = require("@modular-css/processor");
+import { Processor } from "@modular-css/processor";
 
-const plugin = require("../rollup.js");
+import { modularCss as plugin } from "../rollup.js";
+
+const read = reader(import.meta.dirname);
+const prefix = withPrefix(import.meta.dirname);
 
 function error(root) {
     throw root.error("boom");
@@ -45,7 +49,7 @@ describe("@modular-css/rollup", () => {
 
     it("should generate exports", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve(`./specimens/simple.js`),
+            input   : prefix("./specimens/simple.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -65,7 +69,7 @@ describe("@modular-css/rollup", () => {
 
     it("should express locally-composed classes correctly", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve(`./specimens/local-composition.js`),
+            input   : prefix("./specimens/local-composition.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -84,7 +88,7 @@ describe("@modular-css/rollup", () => {
 
     it("should express layers of locally-composed classes correctly", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve(`./specimens/composition-layers/composition-layers.js`),
+            input   : prefix("./specimens/composition-layers/composition-layers.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -103,7 +107,7 @@ describe("@modular-css/rollup", () => {
 
     it("should express local & remote-composed classes correctly", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve(`./specimens/internal-external-composition/internal-external-composition.js`),
+            input   : prefix("./specimens/internal-external-composition/internal-external-composition.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -122,7 +126,7 @@ describe("@modular-css/rollup", () => {
 
     it("should be able to tree-shake results", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/tree-shaking.js"),
+            input   : prefix("./specimens/tree-shaking.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -142,7 +146,7 @@ describe("@modular-css/rollup", () => {
 
     it("should generate CSS", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/simple.js"),
+            input   : prefix("./specimens/simple.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -162,7 +166,7 @@ describe("@modular-css/rollup", () => {
 
     it("should handle assetFileNames being undefined", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/simple.js"),
+            input   : prefix("./specimens/simple.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -181,7 +185,7 @@ describe("@modular-css/rollup", () => {
 
     it("should correctly pass to/from params for relative paths", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/relative-paths.js"),
+            input   : prefix("./specimens/relative-paths.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -202,7 +206,7 @@ describe("@modular-css/rollup", () => {
 
     it("should correctly handle hashed output", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/simple.js"),
+            input   : prefix("./specimens/simple.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -221,7 +225,7 @@ describe("@modular-css/rollup", () => {
 
     it("should correctly handle hashed output with external source maps & json files", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/simple.js"),
+            input   : prefix("./specimens/simple.js"),
             plugins : [
                 createPlugin({
                     map  : { inline : false },
@@ -243,7 +247,7 @@ describe("@modular-css/rollup", () => {
 
     it("should avoid generating empty CSS", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/no-css.js"),
+            input   : prefix("./specimens/no-css.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -263,12 +267,12 @@ describe("@modular-css/rollup", () => {
 
     it("should ignore external modules", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/external.js"),
+            input   : prefix("./specimens/external.js"),
             plugins : [
                 createPlugin(),
             ],
             external : [
-                require.resolve("./specimens/simple.js"),
+                prefix("./specimens/simple.js"),
             ],
         });
 
@@ -297,7 +301,7 @@ describe("@modular-css/rollup", () => {
         `));
 
         const bundle = await rollup({
-            input   : require.resolve("./specimens/simple.js"),
+            input   : prefix("./specimens/simple.js"),
             plugins : [
                 createPlugin({
                     processor,
@@ -319,7 +323,7 @@ describe("@modular-css/rollup", () => {
 
     it("should output assets with a .css file extension", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/file-extension/entry.js"),
+            input   : prefix("./specimens/file-extension/entry.js"),
             plugins : [
                 createPlugin({
                     include : /\.cssx$/,
@@ -340,7 +344,7 @@ describe("@modular-css/rollup", () => {
 
     it("should respect the CSS dependency tree", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/dependencies.js"),
+            input   : prefix("./specimens/dependencies.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -359,7 +363,7 @@ describe("@modular-css/rollup", () => {
 
     it("should support namespaced @value imports", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/namespaced/namespaced.js"),
+            input   : prefix("./specimens/namespaced/namespaced.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -378,7 +382,7 @@ describe("@modular-css/rollup", () => {
 
     it("should support external @value aliases", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/external-value-aliasing/external-value-aliasing.js"),
+            input   : prefix("./specimens/external-value-aliasing/external-value-aliasing.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -397,7 +401,7 @@ describe("@modular-css/rollup", () => {
 
     it("should support mixing all @value types", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/all-value-types/all-value-types.js"),
+            input   : prefix("./specimens/all-value-types/all-value-types.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -416,7 +420,7 @@ describe("@modular-css/rollup", () => {
 
     it("should support multiple selectors", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/multi-selector/multi-selector.js"),
+            input   : prefix("./specimens/multi-selector/multi-selector.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -435,7 +439,7 @@ describe("@modular-css/rollup", () => {
 
     it("should support @value and class overlap", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/class-value-overlap/class-value-overlap.js"),
+            input   : prefix("./specimens/class-value-overlap/class-value-overlap.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -454,7 +458,7 @@ describe("@modular-css/rollup", () => {
 
     it("should support @value camelCase overlap", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/value-camel-overlap.js"),
+            input   : prefix("./specimens/value-camel-overlap.js"),
             plugins : [
                 createPlugin(),
             ],
@@ -473,7 +477,7 @@ describe("@modular-css/rollup", () => {
 
     it("should output classes in topological order", async (t) => {
         const bundle = await rollup({
-            input   : require.resolve("./specimens/topological-order/topological-order.js"),
+            input   : prefix("./specimens/topological-order/topological-order.js"),
             plugins : [
                 createPlugin({ namer }),
             ],
@@ -493,7 +497,7 @@ describe("@modular-css/rollup", () => {
     describe("dev mode option", () => {
         it("should output a proxy", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                         dev : true,
@@ -516,7 +520,7 @@ describe("@modular-css/rollup", () => {
     describe("json option", () => {
         it("should generate JSON", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                         json : true,
@@ -538,7 +542,7 @@ describe("@modular-css/rollup", () => {
 
         it("should generate JSON with a custom name", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                         json : "custom.json",
@@ -570,7 +574,7 @@ describe("@modular-css/rollup", () => {
 
         it("should provide named exports by default", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/named.js"),
+                input   : prefix("./specimens/named.js"),
                 plugins : [
                     createPlugin(),
                 ],
@@ -589,7 +593,7 @@ describe("@modular-css/rollup", () => {
 
         it("should warn & rewrite invalid identifiers (namedExports.rewriteInvalid = true)", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/invalid-name.js"),
+                input   : prefix("./specimens/invalid-name.js"),
                 onwarn  : (msg) => t.assert.snapshot(msg, { serializers }),
                 plugins : [
                     createPlugin({
@@ -614,7 +618,7 @@ describe("@modular-css/rollup", () => {
 
         it("should warn & ignore invalid identifiers (namedExports.rewriteInvalid = false)", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/invalid-name.js"),
+                input   : prefix("./specimens/invalid-name.js"),
                 onwarn  : (msg) => t.assert.snapshot(msg, { serializers }),
                 plugins : [
                     createPlugin({
@@ -641,7 +645,7 @@ describe("@modular-css/rollup", () => {
             const spy = logSpy("warn");
 
             await rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                         namedExports : false,
@@ -656,7 +660,7 @@ describe("@modular-css/rollup", () => {
             logSpy("warn");
 
             const bundle = await rollup({
-                input   : require.resolve("./specimens/composes-from-invalid-js/entry.js"),
+                input   : prefix("./specimens/composes-from-invalid-js/entry.js"),
                 plugins : [
                     createPlugin(),
                 ],
@@ -675,7 +679,7 @@ describe("@modular-css/rollup", () => {
         
         it("should generate valid composition output when global() is used", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/composes-from-global/entry.js"),
+                input   : prefix("./specimens/composes-from-global/entry.js"),
                 plugins : [
                     createPlugin(),
                 ],
@@ -696,7 +700,7 @@ describe("@modular-css/rollup", () => {
     describe("styleExport option", () => {
         it("should provide style export", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/style-export.js"),
+                input   : prefix("./specimens/style-export.js"),
                 plugins : [
                     createPlugin({
                         styleExport : true,
@@ -719,7 +723,7 @@ describe("@modular-css/rollup", () => {
             const spy = logSpy("warn");
 
             await rollup({
-                input   : require.resolve("./specimens/style-export.js"),
+                input   : prefix("./specimens/style-export.js"),
                 plugins : [
                     createPlugin({
                         styleExport : true,
@@ -737,7 +741,7 @@ describe("@modular-css/rollup", () => {
     describe("source maps", () => {
         it("should generate external source maps", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                         map : {
@@ -760,7 +764,7 @@ describe("@modular-css/rollup", () => {
 
         it("shouldn't disable sourcemap generation", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                         sourcemap : true,
@@ -780,7 +784,7 @@ describe("@modular-css/rollup", () => {
 
         it("should not output sourcemaps when they are disabled", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                     }),
@@ -813,7 +817,7 @@ describe("@modular-css/rollup", () => {
             `));
 
             const bundle = await rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                         processor,
@@ -848,7 +852,7 @@ describe("@modular-css/rollup", () => {
             `));
 
             const bundle = await rollup({
-                input   : require.resolve("./specimens/no-css.js"),
+                input   : prefix("./specimens/no-css.js"),
                 plugins : [
                     createPlugin({
                         processor,
@@ -876,7 +880,7 @@ describe("@modular-css/rollup", () => {
             const spy = logSpy();
 
             const bundle = await rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                         verbose : true,
@@ -909,7 +913,7 @@ describe("@modular-css/rollup", () => {
     describe("empties option", () => {
         it("should write out empty CSS files when empties is enabled", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/empty.js"),
+                input   : prefix("./specimens/empty.js"),
                 plugins : [
                     createPlugin({
                         empties : true,
@@ -935,7 +939,7 @@ describe("@modular-css/rollup", () => {
 
         it("should not write out empty CSS files by default", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/empty.js"),
+                input   : prefix("./specimens/empty.js"),
                 plugins : [
                     createPlugin({
                         done : [
@@ -959,7 +963,6 @@ describe("@modular-css/rollup", () => {
     });
 
     describe("case sensitivity tests", () => {
-        const fs = require("fs");
         let skip = false;
 
         // Verify that filesystem is case-insensitive before bothering
@@ -975,7 +978,7 @@ describe("@modular-css/rollup", () => {
             const spy = logSpy("warn");
 
             const bundle = await rollup({
-                input   : require.resolve("./specimens/casing/main.js"),
+                input   : prefix("./specimens/casing/main.js"),
                 plugins : [
                     createPlugin(),
                 ],
@@ -1023,7 +1026,7 @@ describe("@modular-css/rollup", () => {
         it("should throw errors in in before plugins", async (t) => {
             await t.assert.rejects(() =>
                 rollup({
-                    input   : require.resolve("./specimens/simple.js"),
+                    input   : prefix("./specimens/simple.js"),
                     plugins : [
                         createPlugin({
                             css    : prefix(`./output/errors.css`),
@@ -1038,7 +1041,7 @@ describe("@modular-css/rollup", () => {
          
         it("should throw errors in after plugins", async (t) => {
             const bundle = await rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                         css   : prefix(`./output/errors.css`),
@@ -1056,7 +1059,7 @@ describe("@modular-css/rollup", () => {
         // Skipped because I can't figure out how to catch the error being thrown?
         it("should throw errors in done plugins", { skip : true }, () =>
             rollup({
-                input   : require.resolve("./specimens/simple.js"),
+                input   : prefix("./specimens/simple.js"),
                 plugins : [
                     createPlugin({
                         css  : prefix(`./output/errors.css`),

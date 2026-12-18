@@ -1,19 +1,14 @@
-"use strict";
+import path from "node:path";
 
-const path = require("path");
+import { createFilter } from "@rollup/pluginutils";
 
-const utils = require("@rollup/pluginutils");
-
-const Processor = require("@modular-css/processor");
-const output = require("@modular-css/processor/lib/output.js");
-const relative = require("@modular-css/processor/lib/relative.js");
-const { transform } = require("@modular-css/css-to-js");
+import { Processor } from "@modular-css/processor";
+import { isFile } from "@modular-css/processor/lib/keys.js";
+import { values, fileCompositions } from "@modular-css/processor/lib/output.js";
+import { relative } from "@modular-css/processor/lib/relative.js";
+import { transform } from "@modular-css/css-to-js";
 
 const DEFAULT_EXT = ".css";
-
-const {
-    isFile,
-} = Processor;
 
 // sourcemaps for css-to-js don't make much sense, so always return nothing
 // https://github.com/rollup/rollup/wiki/Plugins#conventions
@@ -39,7 +34,7 @@ const DEFAULTS = {
     include : /\.css$/i,
 };
 
-module.exports = (
+export const modularCss = (
     /* istanbul ignore next: too painful to test */
     opts = {}
 ) => {
@@ -53,7 +48,7 @@ module.exports = (
         processor = new Processor(options),
     } = options;
 
-    const filter = utils.createFilter(options.include, options.exclude);
+    const filter = createFilter(options.include, options.exclude);
 
     // eslint-disable-next-line no-console, no-empty-function -- logging
     const log = options.verbose ? console.log.bind(console, "[rollup]") : () => { };
@@ -299,10 +294,10 @@ module.exports = (
                 files.forEach((id) => {
                     json[relative(processor.options.cwd, id)] = {
                         // @values
-                        ...output.values(processor.files[id].values),
+                        ...values(processor.files[id].values),
 
                         // classes
-                        ...output.fileCompositions(processor.files[id], processor, { joined : true }),
+                        ...fileCompositions(processor.files[id], processor, { joined : true }),
                     };
                 });
 

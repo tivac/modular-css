@@ -30,10 +30,13 @@ Due to API changes, certain major versions of this plugin will require a specifi
 ### API
 
 ```js
+import { rollup } from "rollup";
+import { modularCss as css } from "@modular-css/rollup";
+
 const bundle = await rollup({
     input   : "./index.js",
     plugins : [
-        require("@modular-css/rollup")()
+        css()
     ]
 });
 ```
@@ -41,7 +44,7 @@ const bundle = await rollup({
 ### Config file
 
 ```js
-import css from "@modular-css/rollup";
+import { modularCss as css } from "@modular-css/rollup";
 
 export default {
     input   : "./index.js",
