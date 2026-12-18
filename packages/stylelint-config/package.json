@@ -2,6 +2,7 @@
   "name": "@modular-css/stylelint-config",
   "version": "28.0.0",
   "description": "Stylelint config to suport modular-css syntax",
+  "type": "module",
   "main": "./stylelint.js",
   "repository": {
     "type": "git",

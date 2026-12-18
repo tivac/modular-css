@@ -13,18 +13,15 @@ Someday it might even validate things for you, but that's a trickier proposition
 ## Install
 
 ```bash
-> npm i @modular-css/stylelint -D
+> npm i @modular-css/stylelint-config -D
 ```
 
 ## Usage
 
-Inside your [stylelint config](https://stylelint.io/user-guide/configuration/) you'll specify an [`extends`](https://stylelint.io/user-guide/configuration/#extends) property pointing to this package.
+Import the rules in your Stylelint config.
 
 ```js
-{
-    "extends" : "@modular-css/stylelint-config",
-    "rules" : {
-        // ...
-    }
-}
+import { rules } from "@modular-css/stylelint-config";
+
+export default { rules };
 ```
