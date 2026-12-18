@@ -28,6 +28,16 @@ describe("@modular-css/processor", () => {
             );
         });
 
+        it("should not reuse a composes result when parsing an invalid @value", async (t) => {
+            await processor.string("./classes.css", ".foo { color: red; } .bar { composes: foo; }");
+
+            await t.assert.rejects(processor.string("./values.css", "@value foo;"), {
+                name   : "CssSyntaxError",
+                plugin : "modular-css-graph-nodes",
+                line   : 1,
+            });
+        });
+
         it("should fail if a value imports a non-existant reference", async (t) => {
             await t.assert.rejects(
                 async () => processor.string(

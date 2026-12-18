@@ -1,9 +1,8 @@
 import value from "postcss-value-parser";
-import { parse } from "../../parsers/values.js";
+
+import { parseValues } from "../../parsers/api.js";
 
 const plugin = "modular-css-values-local";
-
-const _cache = new Map();
 
 // Find @value fooga: wooga entries & catalog/remove them
 export const valuesLocal = () => ({
@@ -20,9 +19,7 @@ export const valuesLocal = () => ({
                     let parsed;
 
                     try {
-                        parsed = _cache.get(rule.params) ?? parse(rule.params);
-
-                        _cache.set(rule.params, parsed);
+                        parsed = parseValues(rule.params);
                     } catch(_e) {
                         // Errors aren't world-ending, necessarily
                         return;

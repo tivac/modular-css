@@ -1,10 +1,7 @@
-import { parse } from "../parsers/at-composes.js";
-
 import { selectorKey } from "../lib/keys.js";
+import { parseAtComposes } from "../parsers/api.js";
 
 const plugin = "modular-css-at-composes";
-
-const _cache = new Map();
 
 export const atComposes = () => ({
     postcssPlugin: plugin,
@@ -25,9 +22,7 @@ export const atComposes = () => ({
                     }
 
                     // We know it's safe, otherwise it would have failed in graph-nodes pass
-                    const parsed = _cache.get(rule.params) ?? parse(rule.params);
-
-                    _cache.set(rule.params, parsed);
+                    const parsed = parseAtComposes(rule.params);
 
                     source = files[processor.resolve(from, parsed.source)];
 

@@ -1,10 +1,3 @@
-start
-    = atcomposes
-
-// @composes: "./file.css";
-atcomposes
-    = source:source {
-        return {
-            source,
-        };
-    }
+// @composes "./file.css";
+atComposes
+    = source:source { return { source }; }

@@ -2,11 +2,8 @@ import createParser from "postcss-selector-parser";
 
 import { parse as parseSelector } from "../lib/identifiers.js";
 import { selectorKey, fileKey } from "../lib/keys.js";
+import { parseComposes } from "../parsers/api.js";
 import { relative } from "../lib/relative.js";
-
-import { parse } from "../parsers/composes.js";
-
-const _cache = new Map();
 
 const validationParser = createParser((selectors) => {
     const selector = selectors.at(0);
@@ -57,9 +54,7 @@ export const composition = () => ({
                         )
                     );
 
-                    const parsed = _cache.get(value) ?? parse(value);
-
-                    _cache.set(value, parsed);
+                    const parsed = parseComposes(value);
 
                     let source;
 

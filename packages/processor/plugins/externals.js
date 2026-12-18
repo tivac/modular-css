@@ -1,8 +1,6 @@
 import selector from "postcss-selector-parser";
 
-import { parse } from "../parsers/external.js";
-
-const _cache = new Map();
+import { parseExternal } from "../parsers/api.js";
 
 // Find :external(<rule> from <file>) references and update them to be
 // the namespaced selector instead
@@ -13,13 +11,7 @@ export const externals = () => ({
         const { processor, from } = result.opts;
 
         const process = (rule, pseudo) => {
-            const params = pseudo.nodes.toString();
-
-            const parsed = _cache.get(params) ?? parse(params);
-
-            _cache.set(params, parsed);
-
-            const { source, ref } = parsed;
+            const { source, ref } = parseExternal(pseudo.nodes.toString());
             const { name } = ref;
             const file = processor.files[processor.resolve(from, source)];
 

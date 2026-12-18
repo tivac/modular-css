@@ -1,10 +1,7 @@
-import { parse } from "../parsers/values.js";
-
+import { parseValues } from "../parsers/api.js";
 import { valueReplacer } from "../lib/value-replacer.js";
 
 const plugin = "modular-css-values-import";
-
-const _cache = new Map();
 
 // Find @value entries & catalog/remove them
 export const valuesImport = () => ({
@@ -18,10 +15,7 @@ export const valuesImport = () => ({
             AtRule: {
                 // eslint-disable-next-line max-statements -- too much state passing to extract
                 value(rule) {
-                    const parsed = _cache.get(rule.params) ?? parse(rule.params);
-
-                    _cache.set(rule.params, parsed);
-
+                    const parsed = parseValues(rule.params);
                     const file = processor.resolve(from, parsed.source);
                     const source = processor.files[file];
 

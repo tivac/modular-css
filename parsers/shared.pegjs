@@ -1,37 +1,37 @@
-// Helpers
 _ "whitespace"
     = [ \t\n\r]*
 
-s "string"
-    = "\"" chars:[^\"\r\n]* "\"" { return chars.join(""); }
-    / "\'" chars:[^\'\r\n]* "\'" { return chars.join(""); }
+// "./wooga.css"
+// './wooga.css'
+source "source"
+    = '"' @$[^"\r\n]* '"'
+    / "'" @$[^'\r\n]* "'"
 
-hex_digit
-  = [0-9a-f]i
+// from "./wooga"
+from_source
+    = _ "from" _ @source
 
-nonascii
-  = [\x80-\uFFFF]
+plain
+    = [_a-zA-Z0-9\x80-\uFFFF-]
 
+// \:
+// \3a
+escape
+    = "\\" @(unicode / [^\r\n\f])
+
+// After the backslash, 61 and 000061 both decode to "a".
 unicode
-  = "\\" digits:$(hex_digit hex_digit? hex_digit? hex_digit? hex_digit? hex_digit?) ("\r\n" / [ \t\r\n\f])? {
-      return String.fromCharCode(parseInt(digits, 16));
+    = digits:$([0-9a-fA-F]|1..6|) ("\r\n" / [ \t\r\n\f])? {
+        return String.fromCharCode(parseInt(digits, 16));
     }
 
-escape
-  = unicode
-  / "\\" char:[^\r\n\f0-9a-f]i { return char; }
-
-nmchar
-  = [_a-z0-9-]i
-  / nonascii
-  / escape
-
-
-// Partials
-
-// wooga
+// fooga-bar
+// fooga\:bar
+// \31 23
+// Only rebuild identifiers that contain escapes.
 ident "identifier"
-    = chars:nmchar+ { return chars.join(""); }
+    = @$plain+ !"\\"
+    / chars:(plain / escape)+ { return chars.join(""); }
 
 global_keyword "global"
     = "global"
@@ -39,20 +39,10 @@ global_keyword "global"
 // wooga
 // global(wooga)
 reference "reference"
-    = global_keyword "(" _ ref:ident _ ")" { return { name : ref, global : true }; }
-    / ref:ident { return { name : ref }; }
+    = global_keyword "(" _ name:ident _ ")" { return { name, global : true }; }
+    / name:ident { return { name }; }
 
 // wooga
-// wooga, tooga
+// wooga, tooga, global(booga)
 references "references"
-    = _ head:reference tail:(_ "," _ ref:reference { return ref; })* _ { return [ head ].concat(tail); }
-
-// "./wooga.css"
-source "source"
-    = s
-
-// from "./wooga"
-from_source
-    = _ "from" _ source:source {
-        return source;
-    }
+    = _ @reference|1.., _ "," _| _

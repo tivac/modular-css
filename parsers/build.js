@@ -1,41 +1,26 @@
 "use strict";
 
-const fs = require("fs");
-const path = require("path");
-const { promisify } = require("util");
+const { readFileSync, writeFileSync } = require("node:fs");
+const path = require("node:path");
+const { generate } = require("peggy");
 
-const peg = require("peggy");
+const dest = path.resolve(__dirname, "../packages/processor/parsers");
+const grammar = (name) => {
+    const source = path.join(__dirname, `${name}.pegjs`);
 
-const read = promisify(fs.readFile);
-const write = promisify(fs.writeFile);
-
-const dest = path.resolve(__dirname, "../packages/processor/parsers/");
-const shared = fs.readFileSync(require.resolve("./shared.pegjs"));
-const files = [
-    require.resolve("./at-composes.pegjs"),
-    require.resolve("./composes.pegjs"),
-    require.resolve("./external.pegjs"),
-    require.resolve("./values.pegjs"),
-];
-
-const generate = async () => {
-
-    await Promise.all(
-        files.map(async (file) => {
-            const grammar = await read(file, "utf8");
-    
-            const parser = peg.generate(`${shared}\n${grammar}`, {
-                output            : "source",
-                format            : "es",
-                allowedStartRules : [ "start" ],
-                optimize          : "speed",
-            });
-
-            const { name } = path.parse(file);
-    
-            await write(path.join(dest, `${name}.js`), parser);
-        })
-    );
+    return { source, text : readFileSync(source, "utf8") };
 };
 
-generate();
+const parser = generate([
+    grammar("at-composes"),
+    grammar("composes"),
+    grammar("external"),
+    grammar("values"),
+    grammar("shared"),
+], {
+    output            : "source",
+    format            : "es",
+    allowedStartRules : [ "atComposes", "composes", "external", "values" ],
+});
+
+writeFileSync(path.join(dest, "generated.js"), parser);
