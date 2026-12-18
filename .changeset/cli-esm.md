@@ -2,4 +2,4 @@
 "@modular-css/cli": major
 ---
 
-- Converted to ESM.
+- Converted to ESM

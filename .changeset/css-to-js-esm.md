@@ -2,4 +2,4 @@
 "@modular-css/css-to-js": major
 ---
 
-- Converted to ESM.
+- Converted to ESM
