@@ -2,6 +2,7 @@
   "name": "@modular-css/vite",
   "version": "30.2.11",
   "description": "vite support for modular-css",
+  "type": "module",
   "main": "./vite.js",
   "repository": {
     "type": "git",

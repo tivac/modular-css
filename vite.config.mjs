@@ -1,6 +1,6 @@
 import { resolve } from "path";
 
-import mcss from "@modular-css/vite";
+import { modularCss as mcss } from "@modular-css/vite";
 
 /** @type {import('vite').UserConfig} */
 export default {

@@ -1,14 +1,11 @@
-"use strict";
+import path from "node:path";
 
-const path = require("path");
+import { createFilter } from "@rollup/pluginutils";
+import dedent from "dedent";
 
-const utils = require("@rollup/pluginutils");
-const dedent = require("dedent");
-
-const Processor = require("@modular-css/processor");
-const { transform } = require("@modular-css/css-to-js");
-
-const { fileKey, filterByPrefix, FILE_PREFIX } = Processor;
+import { Processor } from "@modular-css/processor";
+import { fileKey, filterByPrefix, FILE_PREFIX } from "@modular-css/processor/lib/keys.js";
+import { transform } from "@modular-css/css-to-js";
 
 // sourcemaps for css-to-js don't make much sense, so always return nothing
 // https://github.com/rollup/rollup/wiki/Plugins#conventions
@@ -31,7 +28,7 @@ const virtualize = (file) => `${file}?${CSS_QUERY}`;
 const devirtualize = (file) => `${file.split("?")[0]}`;
 const isVirtual = (file) => file.endsWith(`?${CSS_QUERY}`);
 
-module.exports = (
+export const modularCss = (
     /* istanbul ignore next: too painful to test */
     pluginOptions = {}
 ) => {
@@ -45,7 +42,7 @@ module.exports = (
         processor = new Processor(options),
     } = options;
 
-    const filter = utils.createFilter(options.include, options.exclude);
+    const filter = createFilter(options.include, options.exclude);
 
     const { graph } = processor;
 
