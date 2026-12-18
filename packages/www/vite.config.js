@@ -1,11 +1,9 @@
-import path from "path";
-
 import staticAdapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { mcssVitePlugin } from "@modular-css/vite";
+import nodePolyfills from "rollup-plugin-polyfill-node";
 
 import viteMd from "./build/vite-md.js";
-import viteBuildMcss from "./build/vite-build-mcss.js";
 import { preprocess, processor } from "./build/mcss-setup.js";
 
 /** @type {import('vite').UserConfig} */ const config = {
@@ -31,10 +29,13 @@ import { preprocess, processor } from "./build/mcss-setup.js";
       },
     }),
 
-    // Bundle @modular-css/processor and its dependencies via
-    // embedded rollup within rollup because vite doesn't handle
-    // cjs modules and node globals very well
-    viteBuildMcss(),
+    // The REPL runs the processor in the browser.
+    {
+      ...nodePolyfills({ include: /\.js$/ }),
+      enforce: "pre",
+      apply: "build",
+      applyToEnvironment: (env) => env.name === "client",
+    },
 
     // Bundle markdown documents
     viteMd(),
@@ -46,24 +47,9 @@ import { preprocess, processor } from "./build/mcss-setup.js";
   ],
 
   optimizeDeps: {
-    // Required because npm workspaces use links, and vite
-    // won't optimize linked packages by default
     include: ["@modular-css/processor"],
-  },
-
-  server: {
-    fs: {
-      // See the allow list below for why this has to be disabled 😒
-      strict: false,
-
-      // This is configured but useless due to vite prepending all
-      // these paths weirdly on windows. They come out like this:
-      // /C:/Users/.../node_modules/@modular-css/CHANGELOG.md which is.... never
-      // gonna match anything on windows.
-      allow: [
-        path.resolve("./package.json"),
-        path.resolve("../../CHANGELOG.md"),
-      ],
+    rolldownOptions: {
+      plugins: [nodePolyfills({ include: null })],
     },
   },
 };

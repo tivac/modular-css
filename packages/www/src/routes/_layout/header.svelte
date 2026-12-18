@@ -1,5 +1,6 @@
 <script>
 import { resolve } from "$app/paths";
+import { version } from "@modular-css/processor/package.json";
 
 import css from "./header.mcss";
 </script>
@@ -7,7 +8,7 @@ import css from "./header.mcss";
 <div class={css.header}>
     <a href={resolve("/")} class={css.name}>modular-css</a>
     <a href="https://github.com/tivac/modular-css/releases" class={css.version}>
-        Release Info
+        v{version}
     </a>
 
     <div class={css.links}>
