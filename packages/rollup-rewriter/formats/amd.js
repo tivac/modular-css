@@ -1,12 +1,10 @@
-"use strict";
+import path from "node:path";
 
-const path = require("path");
-
-const escape = require("escape-string-regexp");
+import escape from "escape-string-regexp";
 
 const search = `'use strict';`;
 
-exports.regex = (deps) => {
+export const regex = (deps) => {
     const parts = deps.map((dep) =>
         escape(dep.replace(path.extname(dep), ""))
     );
@@ -17,7 +15,7 @@ exports.regex = (deps) => {
     );
 };
 
-exports.loader = ({ content, str }) => {
+export const loader = ({ content, str }) => {
     const s = str.toString();
     const i = s.indexOf(search);
 
@@ -28,7 +26,7 @@ exports.loader = ({ content, str }) => {
     );
 };
 
-exports.load = (options, imports, statement) => `
+export const load = (options, imports, statement) => `
     Promise.all([
         ${imports},
         new Promise(function (resolve, reject) { ${statement} })
@@ -36,4 +34,3 @@ exports.load = (options, imports, statement) => `
     .then((results) => resolve(results[results.length - 1]))
     .catch(reject)
 `;
-

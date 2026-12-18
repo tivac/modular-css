@@ -1,18 +1,20 @@
-const { describe, it } = require("node:test");
+import { describe, it } from "node:test";
 
-const { rollup } = require("rollup");
+import { rollup } from "rollup";
 
-const shell = require("shelljs");
+import shell from "shelljs";
 
-const prefix = require("@modular-css/test-utils/prefix.js")(__dirname);
-const namer  = require("@modular-css/test-utils/namer.js");
-const { logSpy, logSpyCalls }   = require("@modular-css/test-utils/logs.js");
+import { withPrefix } from "@modular-css/test-utils/prefix.js";
+import { namer } from "@modular-css/test-utils/namer.js";
+import { logSpy, logSpyCalls } from "@modular-css/test-utils/logs.js";
+import { rollupBundle } from "@modular-css/test-utils/rollup.js";
+import { rollupSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const css = require("@modular-css/rollup");
+import { modularCss as css } from "@modular-css/rollup";
 
-const rewriter = require("../rewriter.js");
-const { rollupBundle } = require("@modular-css/test-utils/rollup.js");
-const { rollupSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import { rewrite as rewriter } from "../rewriter.js";
+
+const prefix = withPrefix(import.meta.dirname);
 
 const assetFileNames = "assets/[name][extname]";
 const chunkFileNames = "[name].js";
@@ -29,8 +31,8 @@ describe("@modular-css/rollup-rewriter", () => {
     it("should error on unsupported formats (cjs)", async (t) => {
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/dynamic-imports/a.js"),
-                require.resolve("./specimens/dynamic-imports/b.js"),
+                prefix("./specimens/dynamic-imports/a.js"),
+                prefix("./specimens/dynamic-imports/b.js"),
             ],
             plugins : [
                 css({
@@ -61,8 +63,8 @@ describe("@modular-css/rollup-rewriter", () => {
         it(`shouldn't require a loader (${format})`, async (t) => {
             const bundle = await rollup({
                 input : [
-                    require.resolve("./specimens/dynamic-imports/a.js"),
-                    require.resolve("./specimens/dynamic-imports/b.js"),
+                    prefix("./specimens/dynamic-imports/a.js"),
+                    prefix("./specimens/dynamic-imports/b.js"),
                 ],
                 plugins : [
                     css({
@@ -93,8 +95,8 @@ describe("@modular-css/rollup-rewriter", () => {
         it(`should support loader & loadfn (${format})`, async (t) => {
             const bundle = await rollup({
                 input : [
-                    require.resolve("./specimens/dynamic-imports/a.js"),
-                    require.resolve("./specimens/dynamic-imports/b.js"),
+                    prefix("./specimens/dynamic-imports/a.js"),
+                    prefix("./specimens/dynamic-imports/b.js"),
                 ],
                 plugins : [
                     css({
@@ -126,8 +128,8 @@ describe("@modular-css/rollup-rewriter", () => {
         it(`should support loader being a function (${format})`, async (t) => {
             const bundle = await rollup({
                 input : [
-                    require.resolve("./specimens/dynamic-imports/a.js"),
-                    require.resolve("./specimens/dynamic-imports/b.js"),
+                    prefix("./specimens/dynamic-imports/a.js"),
+                    prefix("./specimens/dynamic-imports/b.js"),
                 ],
                 plugins : [
                     css({
@@ -159,8 +161,8 @@ describe("@modular-css/rollup-rewriter", () => {
         it(`should only rewrite when necessary (${format})`, async (t) => {
             const bundle = await rollup({
                 input : [
-                    require.resolve("./specimens/no-asset-imports/a.js"),
-                    require.resolve("./specimens/no-asset-imports/b.js"),
+                    prefix("./specimens/no-asset-imports/a.js"),
+                    prefix("./specimens/no-asset-imports/b.js"),
                 ],
                 plugins : [
                     css({
@@ -190,7 +192,7 @@ describe("@modular-css/rollup-rewriter", () => {
 
         it(`should ignore unknown imports (${format})`, async (t) => {
             const bundle = await rollup({
-                input    : require.resolve("./specimens/external-import/a.js"),
+                input    : prefix("./specimens/external-import/a.js"),
                 external : [ "external" ],
                 plugins  : [
                     css({
@@ -221,8 +223,8 @@ describe("@modular-css/rollup-rewriter", () => {
         it(`should include css for static imports used by a dynamic import (${format})`, async (t) => {
             const bundle = await rollup({
                 input : [
-                    require.resolve("./specimens/dynamic-shared-imports/entry1.js"),
-                    require.resolve("./specimens/dynamic-shared-imports/entry2.js"),
+                    prefix("./specimens/dynamic-shared-imports/entry1.js"),
+                    prefix("./specimens/dynamic-shared-imports/entry2.js"),
                 ],
                 plugins : [
                     css({
@@ -256,8 +258,8 @@ describe("@modular-css/rollup-rewriter", () => {
 
         const bundle = await rollup({
             input : [
-                require.resolve("./specimens/dynamic-imports/a.js"),
-                require.resolve("./specimens/dynamic-imports/b.js"),
+                prefix("./specimens/dynamic-imports/a.js"),
+                prefix("./specimens/dynamic-imports/b.js"),
             ],
             plugins : [
                 css({

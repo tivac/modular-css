@@ -2,6 +2,7 @@
   "name": "@modular-css/rollup-rewriter",
   "version": "28.0.1",
   "description": "Rewrite dynamic imports to include all their CSS dependencies",
+  "type": "module",
   "main": "./rewriter.js",
   "repository": {
     "type": "git",

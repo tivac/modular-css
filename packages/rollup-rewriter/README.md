@@ -46,11 +46,15 @@ This plugin does not yet do everything for you instantly and perfectly. Maybe so
 ### API
 
 ```js
+import { rollup } from "rollup";
+import { modularCss as css } from "@modular-css/rollup";
+import { rewrite } from "@modular-css/rollup-rewriter";
+
 const bundle = await rollup({
     input   : "./index.js",
     plugins : [
-        require("@modular-css/rollup")(),
-        require("@modular-css/rollup-rewriter")({
+        css(),
+        rewrite({
             loadfn : "...",
         }),
     ],
@@ -60,8 +64,8 @@ const bundle = await rollup({
 ### Config file
 
 ```js
-import css from "@modular-css/rollup";
-import rewrite from "@modular-css/rollup-rewriter";
+import { modularCss as css } from "@modular-css/rollup";
+import { rewrite } from "@modular-css/rollup-rewriter";
 
 export default {
     input   : "./index.js",

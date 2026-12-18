@@ -1,18 +1,22 @@
-"use strict";
+import path from "node:path";
 
-const path = require("path");
+import MagicString from "magic-string";
+import dedent from "dedent";
+import { DepGraph } from "dependency-graph";
 
-const MagicString = require("magic-string");
-const dedent = require("dedent");
-const { DepGraph } = require("dependency-graph");
+import { regex as esRegex, loader as esLoader, load as esLoad } from "./formats/es.js";
+import { regex as amdRegex, loader as amdLoader, load as amdLoad } from "./formats/amd.js";
+import { regex as systemRegex, loader as systemLoader, load as systemLoad } from "./formats/system.js";
+
+const es = { regex : esRegex, loader : esLoader, load : esLoad };
 
 const formats = {
-    es     : require("./formats/es.js"),
-    amd    : require("./formats/amd.js"),
-    system : require("./formats/system.js"),
+    es,
+    amd    : { regex : amdRegex, loader : amdLoader, load : amdLoad },
+    system : { regex : systemRegex, loader : systemLoader, load : systemLoad },
 
     // Just an alias...
-    esm : require("./formats/es.js"),
+    esm : es,
 };
 
 const supported = new Set(Object.keys(formats).sort());
@@ -23,7 +27,7 @@ const DEFAULTS = {
     verbose : false,
 };
 
-module.exports = (opts = {}) => {
+export const rewrite = (opts = {}) => {
     const options = {
         __proto__ : null,
         ...DEFAULTS,

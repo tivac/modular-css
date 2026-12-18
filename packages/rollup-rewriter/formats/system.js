@@ -1,10 +1,8 @@
-"use strict";
-
-const escape = require("escape-string-regexp");
+import escape from "escape-string-regexp";
 
 const search = `'use strict';`;
 
-exports.regex = (deps) => {
+export const regex = (deps) => {
     const parts = deps.map(escape);
 
     return new RegExp(
@@ -13,7 +11,7 @@ exports.regex = (deps) => {
     );
 };
 
-exports.loader = ({ content, str }) => {
+export const loader = ({ content, str }) => {
     const s = str.toString();
     const i = s.indexOf(search);
 
@@ -24,11 +22,10 @@ exports.loader = ({ content, str }) => {
     );
 };
 
-exports.load = (options, imports, statement) => `
+export const load = (options, imports, statement) => `
     Promise.all([
         ${imports},
         ${statement}
     ])
     .then((results) => results[results.length - 1])
 `;
-
