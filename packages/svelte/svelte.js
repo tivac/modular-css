@@ -1,21 +1,20 @@
-"use strict";
+import path from "node:path";
 
-const path = require("path");
+import escape from "escape-string-regexp";
+import { createFilter } from "@rollup/pluginutils";
 
-const escape = require("escape-string-regexp");
-const utils = require("@rollup/pluginutils");
+import { Processor } from "@modular-css/processor";
 
-const Processor = require("@modular-css/processor");
-
-const { replacer } = require("./replacer.js");
-const { extractStyle } = require("./style.js");
-const { extractLink } = require("./link.js");
-const { extractImport } = require("./script.js");
+import { replacer } from "./replacer.js";
+import { extractStyle } from "./style.js";
+import { extractLink } from "./link.js";
+import { extractImport } from "./script.js";
+import pkg from "./package.json" with { type : "json" };
 
 const missedRegex = /css\.\w+/gim;
 const slash = (file) => file.replace(/\/|\\/g, "/");
 
-const prefix = `[${require("./package.json").name}]`;
+const prefix = `[${pkg.name}]`;
 
 const CONFIG_DEFAULTS = {
     verbose : false,
@@ -27,7 +26,7 @@ const CONFIG_DEFAULTS = {
 
 const PARSING_ORDER = [ extractStyle, extractLink, extractImport ];
 
-module.exports = (opts = {}) => {
+export const modularCss = (opts = {}) => {
     const options = {
         __proto__ : null,
         ...CONFIG_DEFAULTS,
@@ -47,7 +46,7 @@ module.exports = (opts = {}) => {
 
     const relative = (file) => slash(path.relative(cwd, file));
 
-    const filter = utils.createFilter(options.include, options.exclude);
+    const filter = createFilter(options.include, options.exclude);
 
     // Check for and stringify any values in the template we couldn't convert
     const missing = ({ source, file }) => {
@@ -179,4 +178,3 @@ module.exports = (opts = {}) => {
         },
     };
 };
-

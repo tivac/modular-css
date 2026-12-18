@@ -1,11 +1,9 @@
-"use strict";
-
-const { init, parse } = require("es-module-lexer");
-const parseImports = require("parse-es6-imports");
+import { init, parse } from "es-module-lexer";
+import parseImports from "parse-es6-imports";
 
 const scriptRegex = /<script[^>]*?>(?<contents>[\S\s]*?)<\/script[^>]*?>/gim;
 
-exports.extractImport = async ({
+export const extractImport = async ({
     source,
     filename,
     processor,

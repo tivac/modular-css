@@ -1,20 +1,23 @@
-const { describe, it, afterEach } = require("node:test");
+import { describe, it, afterEach } from "node:test";
 
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
 
-const svelte = require("svelte/compiler");
-const dedent = require("dedent");
+import { preprocess as preprocessSvelte } from "svelte/compiler";
+import dedent from "dedent";
+import shell from "shelljs";
 
-const Processor = require("@modular-css/processor");
-const namer = require("@modular-css/test-utils/namer.js");
-const { logSpy, logSpyCalls }  = require("@modular-css/test-utils/logs.js");
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import { Processor } from "@modular-css/processor";
+import { namer } from "@modular-css/test-utils/namer.js";
+import { logSpy, logSpyCalls } from "@modular-css/test-utils/logs.js";
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const plugin = require("../svelte.js");
+import { modularCss as plugin } from "../svelte.js";
+
+const prefix = (file) => path.join(import.meta.dirname, file);
 
 describe("@modular-css/svelte", () => {
-    afterEach(() => require("shelljs").rm("-rf", "./packages/svelte/test/output/*"));
+    afterEach(() => shell.rm("-rf", "./packages/svelte/test/output/*"));
 
     [
         [ "<style>", "style.svelte" ],
@@ -26,13 +29,13 @@ describe("@modular-css/svelte", () => {
         [ "<link> values", "link-values.svelte" ],
     ].forEach(async ([ type, file ]) => {
         it(`should extract CSS - ${type}`, async (t) => {
-            const filename = require.resolve(`./specimens/${file}`);
+            const filename = prefix(`./specimens/${file}`);
             const { processor, preprocess } = plugin({
                 namer,
                 values : true,
             });
     
-            const processed = await svelte.preprocess(
+            const processed = await preprocessSvelte(
                 fs.readFileSync(filename, "utf8"),
                 {
                     ...preprocess,
@@ -50,13 +53,13 @@ describe("@modular-css/svelte", () => {
 
 
     it("should replace unquoted class attributes correctly", async (t) => {
-        const filename = require.resolve(`./specimens/unquoted.svelte`);
+        const filename = prefix("./specimens/unquoted.svelte");
         const { processor, preprocess } = plugin({
             namer,
             values : true,
         });
 
-        const processed = await svelte.preprocess(
+        const processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -72,12 +75,12 @@ describe("@modular-css/svelte", () => {
     });
 
     it("should ignore <style> tags without the text/m-css attribute", async (t) => {
-        const filename = require.resolve("./specimens/style-no-attribute.svelte");
+        const filename = prefix("./specimens/style-no-attribute.svelte");
         const { processor, preprocess } = plugin({
             namer,
         });
 
-        const processed = await svelte.preprocess(
+        const processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -98,13 +101,13 @@ describe("@modular-css/svelte", () => {
         "script",
     ].forEach((type) => {
         it(`should expose CSS errors in a useful way (<${type}>)`, async (t) => {
-            const filename = require.resolve(`./specimens/error-${type}.svelte`);
+            const filename = prefix(`./specimens/error-${type}.svelte`);
             const { preprocess } = plugin({
                 namer,
             });
     
             await t.assert.rejects(async () =>
-                svelte.preprocess(
+                preprocessSvelte(
                     fs.readFileSync(filename, "utf8"),
                     {
                         ...preprocess,
@@ -119,13 +122,13 @@ describe("@modular-css/svelte", () => {
     it("should expose CSS errors in a useful way (non-css file)", async (t) => {
         const spy = logSpy("warn");
 
-        const filename = require.resolve(`./specimens/error-link-non-css.svelte`);
+        const filename = prefix("./specimens/error-link-non-css.svelte");
         const { preprocess } = plugin({
             namer,
         });
 
         await t.assert.rejects(() =>
-            svelte.preprocess(
+            preprocessSvelte(
                 fs.readFileSync(filename, "utf8"),
                 {
                     ...preprocess,
@@ -140,12 +143,12 @@ describe("@modular-css/svelte", () => {
     });
 
     it("should ignore <links> that reference a URL", async (t) => {
-        const filename = require.resolve("./specimens/url.svelte");
+        const filename = prefix("./specimens/url.svelte");
         const { preprocess, processor } = plugin({
             namer,
         });
 
-        const processed = await svelte.preprocess(
+        const processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -168,12 +171,12 @@ describe("@modular-css/svelte", () => {
             ".fake { color: #F00; }"
         );
 
-        const filename = require.resolve("./specimens/url.svelte");
+        const filename = prefix("./specimens/url.svelte");
         const { preprocess } = plugin({
             processor,
         });
 
-        const processed = await svelte.preprocess(
+        const processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -191,7 +194,7 @@ describe("@modular-css/svelte", () => {
     it("should ignore files without <style> blocks", async (t) => {
         const { processor, preprocess } = plugin();
 
-        const processed = await svelte.preprocess(
+        const processed = await preprocessSvelte(
             dedent(`
                 <h1>Hello</h1>
                 <script>console.log("output")</script>
@@ -218,7 +221,7 @@ describe("@modular-css/svelte", () => {
         [ "empty css file - <script>", "invalid-script-empty.svelte" ],
     ].forEach(([ title, specimen ]) => {
         it(`should handle errors: ${title}`, async (t) => {
-            const filename = require.resolve(`./specimens/${specimen}`);
+            const filename = prefix(`./specimens/${specimen}`);
     
             const spy = logSpy("warn");
     
@@ -229,7 +232,7 @@ describe("@modular-css/svelte", () => {
             });
     
             try {
-                await svelte.preprocess(
+                await preprocessSvelte(
                     fs.readFileSync(filename, "utf8"),
                     {
                         ...strict,
@@ -245,7 +248,7 @@ describe("@modular-css/svelte", () => {
                 namer,
             });
     
-            const processed = await svelte.preprocess(
+            const processed = await preprocessSvelte(
                 fs.readFileSync(filename, "utf8"),
                 {
                     ...loose,
@@ -269,7 +272,7 @@ describe("@modular-css/svelte", () => {
         it(`should support verbose output: ${title}`, async (t) => {
             const spy = logSpy();
 
-            const filename = require.resolve(`./specimens/${specimen}`);
+            const filename = prefix(`./specimens/${specimen}`);
 
             const { processor, preprocess } = plugin({
                 namer,
@@ -277,7 +280,7 @@ describe("@modular-css/svelte", () => {
                 values  : true,
             });
 
-            await svelte.preprocess(
+            await preprocessSvelte(
                 fs.readFileSync(filename, "utf8"),
                 {
                     ...preprocess,
@@ -292,7 +295,7 @@ describe("@modular-css/svelte", () => {
     });
 
     it("should warn when multiple <link> elements are in the html", async (t) => {
-        const filename = require.resolve(`./specimens/multiple-link.svelte`);
+        const filename = prefix("./specimens/multiple-link.svelte");
 
         const spy = logSpy("warn");
 
@@ -300,7 +303,7 @@ describe("@modular-css/svelte", () => {
             namer,
         });
 
-        const processed = await svelte.preprocess(
+        const processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -319,13 +322,13 @@ describe("@modular-css/svelte", () => {
     });
 
     it("should no-op if all <link>s reference a URL", async (t) => {
-        const filename = require.resolve("./specimens/multiple-url.svelte");
+        const filename = prefix("./specimens/multiple-url.svelte");
 
         const { preprocess } = plugin({
             namer,
         });
 
-        const processed = await svelte.preprocess(
+        const processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -348,20 +351,20 @@ describe("@modular-css/svelte", () => {
     ].forEach(([ type, source ]) => {
         it(`should invalidate files before reprocessing (${type})`, async (t) => {
             // V1 of files
-            fs.writeFileSync(path.resolve(__dirname, "./output/source.svelte"), dedent(source));
+            fs.writeFileSync(prefix("./output/source.svelte"), dedent(source));
 
-            fs.writeFileSync(path.resolve(__dirname, "./output/source.css"), dedent(`
+            fs.writeFileSync(prefix("./output/source.css"), dedent(`
                 .source {
                     color: red;
                 }
             `));
 
-            const filename = require.resolve(`./output/source.svelte`);
+            const filename = prefix("./output/source.svelte");
             const { processor, preprocess } = plugin({
                 namer,
             });
 
-            let processed = await svelte.preprocess(
+            let processed = await preprocessSvelte(
                 fs.readFileSync(filename, "utf8"),
                 {
                     ...preprocess,
@@ -376,13 +379,13 @@ describe("@modular-css/svelte", () => {
             t.assert.snapshot(output.css, { serializers : stringSerializer });
 
             // V2 of CSS
-            fs.writeFileSync(path.resolve(__dirname, "./output/source.css"), dedent(`
+            fs.writeFileSync(prefix("./output/source.css"), dedent(`
                 .source {
                     color: blue;
                 }
             `));
 
-            processed = await svelte.preprocess(
+            processed = await preprocessSvelte(
                 fs.readFileSync(filename, "utf8"),
                 {
                     ...preprocess,
@@ -400,17 +403,17 @@ describe("@modular-css/svelte", () => {
 
     it("should invalidate files before reprocessing (<style>)", async (t) => {
         // V1 of files
-        fs.writeFileSync(path.resolve(__dirname, "./output/source.svelte"), dedent(`
+        fs.writeFileSync(prefix("./output/source.svelte"), dedent(`
             <style type="text/m-css">.source { color: red; }</style>
             <div class="{css.source}">Source</div>
         `));
 
-        const filename = require.resolve(`./output/source.svelte`);
+        const filename = prefix("./output/source.svelte");
         const { processor, preprocess } = plugin({
             namer,
         });
 
-        let processed = await svelte.preprocess(
+        let processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -425,12 +428,12 @@ describe("@modular-css/svelte", () => {
         t.assert.snapshot(output.css, { serializers : stringSerializer });
 
         // V2 of CSS
-        fs.writeFileSync(path.resolve(__dirname, "./output/source.svelte"), dedent(`
+        fs.writeFileSync(prefix("./output/source.svelte"), dedent(`
             <style type="text/m-css">.source { color: blue; }</style>
             <div class="{css.source}">Source</div>
         `));
 
-        processed = await svelte.preprocess(
+        processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -452,10 +455,10 @@ describe("@modular-css/svelte", () => {
 
         const results = await Promise.all(
             [
-                require.resolve("./specimens/overlapping/entry1.svelte"),
-                require.resolve("./specimens/overlapping/entry2.svelte"),
+                prefix("./specimens/overlapping/entry1.svelte"),
+                prefix("./specimens/overlapping/entry2.svelte"),
             ]
-            .map((filename) => svelte.preprocess(
+            .map((filename) => preprocessSvelte(
                 fs.readFileSync(filename, "utf8"),
                 {
                     ...preprocess,
@@ -472,16 +475,16 @@ describe("@modular-css/svelte", () => {
             namer,
             resolvers : [
                 // Force all paths to resolve to a different file
-                () => require.resolve("./specimens/simple.css"),
+                () => prefix("./specimens/simple.css"),
             ],
         });
 
-        const filename = require.resolve("./specimens/link-resolving.svelte");
+        const filename = prefix("./specimens/link-resolving.svelte");
         const { preprocess } = plugin({
             processor,
         });
 
-        const processed = await svelte.preprocess(
+        const processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -499,12 +502,12 @@ describe("@modular-css/svelte", () => {
     it("should ignore <Link />", async (t) => {
         const spy = logSpy("warn");
 
-        const filename = require.resolve("./specimens/link-component.svelte");
+        const filename = prefix("./specimens/link-component.svelte");
         const { preprocess } = plugin({
             namer,
         });
 
-        await svelte.preprocess(
+        await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -516,12 +519,12 @@ describe("@modular-css/svelte", () => {
     });
 
     it("should ignore imports that don't match the filter", async (t) => {
-        const filename = require.resolve("./specimens/script-unmatched.svelte");
+        const filename = prefix("./specimens/script-unmatched.svelte");
         const { processor, preprocess } = plugin({
             namer,
         });
 
-        const processed = await svelte.preprocess(
+        const processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,
@@ -537,12 +540,12 @@ describe("@modular-css/svelte", () => {
     });
 
     it("should find imports in any <script> tag", async (t) => {
-        const filename = require.resolve("./specimens/script-multiple.svelte");
+        const filename = prefix("./specimens/script-multiple.svelte");
         const { processor, preprocess } = plugin({
             namer,
         });
 
-        const processed = await svelte.preprocess(
+        const processed = await preprocessSvelte(
             fs.readFileSync(filename, "utf8"),
             {
                 ...preprocess,

@@ -1,13 +1,11 @@
-"use strict";
+import isUrl from "is-url";
 
-const isUrl = require("is-url");
-
-const { replaceTrailingNewlines } = require("./replacer.js");
+import { replaceTrailingNewlines } from "./replacer.js";
 
 const linkRegex = /<link\b[^<>]*?\bhref=\s*(?:"([^"]+)"|'([^']+)'|([^>\s]+))[^>]*>/gm;
 const scriptRegex = /<script[^>]*?>([\S\s]*?)<\/script[^>]*?>/im;
 
-exports.extractLink = async ({
+export const extractLink = async ({
     source,
     file,
     filename,

@@ -2,6 +2,7 @@
   "name": "@modular-css/svelte",
   "version": "29.0.10",
   "description": "Add modular-css support to svelte",
+  "type": "module",
   "main": "./svelte.js",
   "repository": {
     "type": "git",

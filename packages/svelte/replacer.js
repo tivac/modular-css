@@ -1,8 +1,6 @@
-"use strict";
+import escape from "escape-string-regexp";
 
-const escape = require("escape-string-regexp");
-
-exports.replacer = (source, { identifier, lookup, keys, classAttr } = false) => {
+export const replacer = (source, { identifier, lookup, keys, classAttr } = false) => {
     const ids = keys.map(escape).join("|");
     const ident = escape(identifier);
 
@@ -40,4 +38,4 @@ exports.replacer = (source, { identifier, lookup, keys, classAttr } = false) => 
     );
 };
 
-exports.replaceTrailingNewlines = (source, search) => source.replace(new RegExp(`${escape(search)}(?:\r?\n)*`), "");
+export const replaceTrailingNewlines = (source, search) => source.replace(new RegExp(`${escape(search)}(?:\r?\n)*`), "");

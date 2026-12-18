@@ -1,10 +1,8 @@
-"use strict";
-
-const { replaceTrailingNewlines } = require("./replacer.js");
+import { replaceTrailingNewlines } from "./replacer.js";
 
 const styleRegex = /<style[^>]*?type=['"]text\/m-css['"][^>]*?>([\S\s]+?)<\/style>/im;
 
-exports.extractStyle = async ({ source, file, filename, processor, log }) => {
+export const extractStyle = async ({ source, file, filename, processor, log }) => {
     styleRegex.lastIndex = 0;
 
     const style = source.match(styleRegex);
