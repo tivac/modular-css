@@ -65,7 +65,7 @@ Boolean/String to determine if JSON files containing all exported classes & valu
 
 ##### `map`
 
-Boolean to determine if inline source maps should be included. Defaults to `true`.
+Boolean to determine if inline source maps should be included. Defaults to `false`.
 
 To force the creation of external source maps set the value to `{ inline : false }`.
 
@@ -77,7 +77,7 @@ Currently the only metadata being written is CSS dependencies, but that may chan
 
 ##### `namedExports`
 
-By default this plugin will create both a default export and named `export`s for each class in a CSS file. You can disable this by setting `namedExports` to `false`.
+By default this plugin will create both a default export and named `export`s for each class in a CSS file. Setting `namedExports` to `false` will log a warning and won't disable named exports for valid JavaScript identifiers.
 
 ##### `styleExport`
 
@@ -87,7 +87,7 @@ By default this plugin will extract and bundle CSS in a separate file. If you wo
 import { styles } from "./styles.css";
 ```
 
-Enable `styleExport` will also disable the plugin from emitting any assets as well as sourcemaps (unless you explicitly opt-in to sourcemaps via the `map` option)
+Enabling `styleExport` will also disable the plugin from emitting any assets or sourcemaps, even if `map` is enabled.
 
 ##### `processor`
 
@@ -95,7 +95,7 @@ Pass an already-instantiated `Processor` instance to the rollup plugin. It will 
 
 ##### `empties`
 
-Set to a falsey value to disable outputting of empty CSS files. This is most common when a file contains only `@value`s and then a minifier is used which strips out the file heading comments. Defaults to `true`.
+Set to `true` to enable outputting of empty CSS files. This is most common when a file contains only `@value`s and then a minifier is used which strips out the file heading comments. Defaults to `false`.
 
 ##### Shared Options
 

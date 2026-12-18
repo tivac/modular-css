@@ -107,7 +107,7 @@ Boolean/String to determine if JSON files containing all exported classes & valu
 
 ### `map`
 
-Boolean to determine if inline source maps should be included. Defaults to `true`.
+Boolean to determine if inline source maps should be included. Defaults to `false`.
 
 To force the creation of external source maps set the value to `{ inline : false }`.
 
@@ -129,11 +129,11 @@ By default this plugin will extract and bundle CSS in a separate file. If you wo
 import { styles } from "./styles.css";
 ```
 
-Enable `styleExport` will also disable the plugin from emitting any assets as well as sourcemaps (unless you explicitly opt-in to sourcemaps via the `map` option)
+Enabling `styleExport` will also disable the plugin from emitting any assets or sourcemaps, even if `map` is enabled.
 
 ### `defaultExport`
 
-You can disable exporting classes as default export, eg `import styles from "./style.css";`, by setting `defaultExport` to `false`. Defaults to `true`.
+Outside of dev mode, you can disable exporting classes as default export, eg `import styles from "./style.css";`, by setting `defaultExport` to `false`. Defaults to `true`.
 
 #### `variableDeclaration`
 
