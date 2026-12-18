@@ -29,7 +29,7 @@ const devirtualize = (file) => `${file.split("?")[0]}`;
 const isVirtual = (file) => file.endsWith(`?${CSS_QUERY}`);
 
 export const mcssVitePlugin = (
-    /* istanbul ignore next: too painful to test */
+    /* node:coverage ignore next */
     pluginOptions = {}
 ) => {
     const options = {
@@ -49,11 +49,12 @@ export const mcssVitePlugin = (
     // eslint-disable-next-line no-console, no-empty-function -- logging is fine chill out
     const log = options.verbose ? console.log.bind(console, "[@mcss/vite]") : () => { };
 
-    // istanbul ignore if: too hard to test this w/ defaults
+    /* node:coverage disable */
     if(typeof options.map === "undefined") {
         // Sourcemaps default to true otherwise
         options.map = true;
     }
+    /* node:coverage enable */
 
     let viteServer;
     let viteConfig;

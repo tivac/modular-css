@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "description": "Test utilities for modular-css",
-  "main": "compare.js",
   "author": "Pat Cavit <npm@patcavit.com>",
   "homepage": "https://m-css.com",
   "repository": {

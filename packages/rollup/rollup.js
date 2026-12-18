@@ -35,7 +35,7 @@ const DEFAULTS = {
 };
 
 export const mcssRollupPlugin = (
-    /* istanbul ignore next: too painful to test */
+    /* node:coverage ignore next */
     opts = {}
 ) => {
     const options = {
@@ -53,12 +53,13 @@ export const mcssRollupPlugin = (
     // eslint-disable-next-line no-console, no-empty-function -- logging
     const log = options.verbose ? console.log.bind(console, "[rollup]") : () => { };
 
-    // istanbul ignore if: too hard to test this w/ defaults
+    /* node:coverage disable */
     if(typeof options.map === "undefined") {
         // Sourcemaps don't make much sense in styleExport mode
         // But default to true otherwise
         options.map = !options.styleExport;
     }
+    /* node:coverage enable */
 
     const { graph } = processor;
 
@@ -169,10 +170,11 @@ export const mcssRollupPlugin = (
             Object.keys(bundle).forEach((entry) => {
                 const { type, modules, name } = bundle[entry];
 
-                /* istanbul ignore if */
+                /* node:coverage disable */
                 if(type === "asset") {
                     return;
                 }
+                /* node:coverage enable */
 
                 const deps = Object.keys(modules).reduce((acc, f) => {
                     if(processor.has(f)) {

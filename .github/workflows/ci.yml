@@ -32,10 +32,6 @@ jobs:
     # This shouldn't take long, and if it does something bad has happened and it should be killed
     timeout-minutes: 10
     
-    env:
-      COVERAGE_NODE_VERSION: 24
-      COVERAGE_OS: 'ubuntu-latest'
-
     runs-on: ${{ matrix.os }}
     
     strategy:

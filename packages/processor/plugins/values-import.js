@@ -24,10 +24,11 @@ export const valuesImport = () => ({
                     // fooga from "./wooga"
                     if(parsed.type === "composition") {
                         parsed.refs.forEach(({ name }) => {
-                            /* istanbul ignore next: probably unnecssary but makes me feel better */
+                            /* node:coverage disable */
                             if(name in values) {
                                 throw rule.error(`Cannot import ${parsed.name}, it already exists`, { word: parsed.name });
                             }
+                            /* node:coverage enable */
 
                             const value = source.values[name];
 
@@ -48,10 +49,11 @@ export const valuesImport = () => ({
 
                     // * as fooga from "./wooga"
                     if(parsed.type === "namespace") {
-                        /* istanbul ignore next: probably unnecssary but makes me feel better */
+                        /* node:coverage disable */
                         if(parsed.name in values) {
                             throw rule.error(`Cannot import values as ${parsed.name}, it already exists`, { word: parsed.name });
                         }
+                        /* node:coverage enable */
 
                         processor._addDependency(from, file, false, [{ name : parsed.name, namespace: true, source : file }]);
 
@@ -71,10 +73,11 @@ export const valuesImport = () => ({
                     if(parsed.type === "alias") {
                         const [{ name }] = parsed.refs;
 
-                        /* istanbul ignore next: probably unnecssary but makes me feel better */
+                        /* node:coverage disable */
                         if(name in values) {
                             throw rule.error(`Cannot alias ${name} as ${parsed.alias}, it already exists`, { word: parsed.alias });
                         }
+                        /* node:coverage enable */
 
                         const value = source.values[name];
 
@@ -93,7 +96,6 @@ export const valuesImport = () => ({
                     }
 
                     // * from "./wooga"
-                    // istanbul ignore else: This is worthwhile in case we add a new type to the parser
                     if(parsed.type === "import") {
                         for(const name in source.values) {
                             if(name in values) {
@@ -108,7 +110,7 @@ export const valuesImport = () => ({
                         return;
                     }
 
-                    // istanbul ignore next: This is worthwhile in case we add a new type to the parser
+                    /* node:coverage ignore next */
                     throw rule.error(`Unknown @value type, unable to process`);
                 },
             },

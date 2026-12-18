@@ -3,26 +3,14 @@
   "version": "28.2.0",
   "private": true,
   "description": "web site for modular-css",
-  "main": "index.js",
   "author": "Pat Cavit <npm@patcavit.com>",
   "homepage": "https://m-css.com",
   "license": "MIT",
   "type": "module",
-  "eslintConfig": {
-    "parserOptions": {
-      "ecmaVersion": 6,
-      "sourceType": "module"
-    },
-    "env": {
-      "browser": true,
-      "node": true
-    }
-  },
   "scripts": {
     "prepare": "svelte-kit sync",
     "start": "vite dev",
     "build": "vite build",
-    "package": "vite package",
     "preview": "vite preview"
   },
   "devDependencies": {
@@ -50,7 +38,6 @@
     "vite": "^8.4.4"
   },
   "imports": {
-    "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*"
   }
 }

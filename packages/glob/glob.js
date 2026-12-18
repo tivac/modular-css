@@ -2,7 +2,7 @@ import globule from "globule";
 import { Processor } from "@modular-css/processor";
 
 export const glob = async (
-    /* istanbul ignore next: can't test this */
+    /* node:coverage ignore next */
     opts = {}
 ) => {
     const options = {
