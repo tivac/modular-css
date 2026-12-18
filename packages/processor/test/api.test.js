@@ -222,6 +222,38 @@ describe("@modular-css/processor", () => {
 
                 t.assert.snapshot(status(processor.files));
             });
+
+            it("should keep a shared dependency only for files that still use it", async (t) => {
+                const entry = specimen("entry.css");
+                const other = specimen("other.css");
+                const dependency = specimen("simple.css");
+                const css = `.a { composes: wooga from "./simple.css"; }`;
+
+                await processor.string(entry, css);
+                await processor.string(other, css);
+
+                processor.invalidate(entry);
+                await processor.string(entry, ".a { color: green; }");
+
+                t.assert.deepStrictEqual(processor.fileDependencies(entry), []);
+                t.assert.deepStrictEqual(processor.fileDependents(dependency), [ other ]);
+
+                processor.invalidate(dependency);
+
+                t.assert.strictEqual(processor.files[entry].valid, true);
+                t.assert.strictEqual(processor.files[other].valid, false);
+            });
+
+            it("should replace @value dependencies when reprocessing a file", async (t) => {
+                const entry = specimen("entry.css");
+
+                await processor.string(entry, `@value a from "./values.css";`);
+                processor.invalidate(entry);
+                await processor.string(entry, `@value folder from "./folder/folder.css";`);
+
+                t.assert.deepStrictEqual(processor.fileDependencies(entry), [ specimen("folder/folder.css") ]);
+                t.assert.deepStrictEqual(processor.fileDependents(specimen("values.css")), []);
+            });
         });
 
         describe(".fileDependencies()", () => {

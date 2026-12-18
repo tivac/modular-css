@@ -97,6 +97,21 @@ describe("@modular-css/css-to-js", () => {
         t.assert.deepStrictEqual(namedExports, [ "b" ]);
     });
 
+    it("should drop imports for removed compositions and values", async (t) => {
+        const processor = new Processor({ resolvers });
+
+        await processor.string("./a.css", "@value v: red; .a { color: v; }");
+        await processor.string("./b.css", `@value v from "./a.css"; .b { composes: a from "./a.css"; color: v; }`);
+
+        processor.invalidate("./b.css");
+        await processor.string("./b.css", ".b { color: blue; }");
+
+        const { code, namedExports } = transform("./b.css", processor);
+
+        t.assert.doesNotMatch(code, /\bimport\b/);
+        t.assert.deepStrictEqual(namedExports, [ "b" ]);
+    });
+
     it("should represent global composition from external resources", async (t) => {
         const processor = new Processor({ resolvers });
 

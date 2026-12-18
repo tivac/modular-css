@@ -640,6 +640,8 @@ export class Processor {
                 const data = this._graph.getNodeData(dep);
 
                 if(data.file !== name) {
+                    graph.removeDependency(fKey, dep);
+
                     return;
                 }
 
