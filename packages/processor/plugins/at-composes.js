@@ -1,14 +1,12 @@
-"use strict";
+import { parse } from "../parsers/at-composes.js";
 
-const parser = require("../parsers/at-composes.js");
-
-const { selectorKey } = require("../lib/keys.js");
+import { selectorKey } from "../lib/keys.js";
 
 const plugin = "modular-css-at-composes";
 
 const _cache = new Map();
 
-module.exports = () => ({
+const atComposes = () => ({
     postcssPlugin: plugin,
 
     prepare(result) {
@@ -27,7 +25,7 @@ module.exports = () => ({
                     }
 
                     // We know it's safe, otherwise it would have failed in graph-nodes pass
-                    const parsed = _cache.get(rule.params) ?? parser.parse(rule.params);
+                    const parsed = _cache.get(rule.params) ?? parse(rule.params);
 
                     _cache.set(rule.params, parsed);
 
@@ -59,4 +57,6 @@ module.exports = () => ({
     },
 });
 
-module.exports.postcss = true;
+atComposes.postcss = true;
+
+export default atComposes;

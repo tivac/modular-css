@@ -1,27 +1,17 @@
-"use strict";
+import path from "path";
 
-const path = require("path");
+import resolveFrom from "resolve-from";
 
-let resolve;
+export const resolve = (src, file) => resolveFrom.silent(path.dirname(src), file);
 
-exports.resolve = (src, file) => {
-    if(!resolve) {
-        const name = "resolve-from";
-
-        resolve = require(name).silent;
-    }
-
-    return resolve(path.dirname(src), file);
-};
-
-exports.resolvers = (resolvers) => {
-    resolvers.push(exports.resolve);
+export const resolvers = (resolvers) => {
+    resolvers.push(resolve);
     
     return (src, file) => {
         let result;
 
         resolvers.some((fn) =>
-            (result = fn(src, file, exports.resolve))
+            (result = fn(src, file, resolve))
         );
         
         return result;

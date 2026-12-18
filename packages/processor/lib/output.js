@@ -1,11 +1,9 @@
-"use strict";
+import relative from "./relative.js";
+import { selectorKey } from "./keys.js";
 
-const relative = require("./relative.js");
-const { selectorKey } = require("./keys.js");
+export const join = (value) => value.join(" ");
 
-exports.join = (value) => value.join(" ");
-
-exports.fileCompositions = ({ classes, name }, { files, graph }, { joined = false } = false) => {
+export const fileCompositions = ({ classes, name }, { files, graph }, { joined = false } = false) => {
     const out = Object.create(null);
 
     Object.keys(classes).forEach((selector) => {
@@ -32,13 +30,13 @@ exports.fileCompositions = ({ classes, name }, { files, graph }, { joined = fals
 
         compositions.push(...classes[selector]);
 
-        out[selector] = joined ? exports.join(compositions) : compositions;
+        out[selector] = joined ? join(compositions) : compositions;
     });
 
     return out;
 };
 
-exports.compositions = (processor) => {
+export const compositions = (processor) => {
     const { options, files } = processor;
     const { cwd } = options;
     const json = Object.create(null);
@@ -46,7 +44,7 @@ exports.compositions = (processor) => {
     Object.keys(files)
         .sort()
         .forEach((file) => {
-            const out = exports.fileCompositions(files[file], processor);
+            const out = fileCompositions(files[file], processor);
 
             json[relative(cwd, file)] = out;
         });
@@ -54,9 +52,9 @@ exports.compositions = (processor) => {
     return json;
 };
 
-exports.json = (compositions) => Object.keys(compositions).reduce((acc, file) => {
+export const json = (compositions) => Object.keys(compositions).reduce((acc, file) => {
     acc[file] = Object.keys(compositions[file]).reduce((out, selector) => {
-        out[selector] = exports.join(compositions[file][selector]);
+        out[selector] = join(compositions[file][selector]);
 
         return out;
     }, Object.create(null));
@@ -64,7 +62,7 @@ exports.json = (compositions) => Object.keys(compositions).reduce((acc, file) =>
     return acc;
 }, Object.create(null));
 
-exports.values = (values) => Object.keys(values).reduce((acc, key) => {
+export const values = (values) => Object.keys(values).reduce((acc, key) => {
     acc[key] = values[key].value;
 
     return acc;

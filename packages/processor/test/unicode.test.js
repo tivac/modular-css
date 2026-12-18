@@ -1,9 +1,10 @@
-const { describe, it, beforeEach } = require("node:test");
+import { describe, it, beforeEach } from "node:test";
+import path from "node:path";
 
-const namer  = require("@modular-css/test-utils/namer.js");
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import namer from "@modular-css/test-utils/namer.js";
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const Processor = require("../processor.js");
+import Processor from "../processor.js";
 
 describe("@modular-css/processor", () => {
     describe("unicode", () => {
@@ -16,7 +17,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should support unicode classes & ids", async (t) => {
-            await processor.file(require.resolve("./specimens/unicode.css"));
+            await processor.file(path.join(import.meta.dirname, "specimens/unicode.css"));
 
             const { css } = await processor.output({
                 to : "./packages/processor/test/output/unicode.css",

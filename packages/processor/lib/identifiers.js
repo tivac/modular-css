@@ -1,6 +1,4 @@
-"use strict";
-
-const createParser = require("postcss-selector-parser");
+import createParser from "postcss-selector-parser";
 
 const classExtractionParser = createParser((selectors) => {
     const values = [];
@@ -10,9 +8,9 @@ const classExtractionParser = createParser((selectors) => {
     return values;
 });
 
-exports.keyframes = /keyframes$/i;
-exports.animations = /animation$|animation-name$/i;
-exports.externals = /:external\(/i;
+export const keyframes = /keyframes$/i;
+export const animations = /animation$|animation-name$/i;
+export const externals = /:external\(/i;
 
 // Find all classes that comprise a selector and return 'em
-exports.parse = (selector) => classExtractionParser.transformSync(selector);
+export const parse = (selector) => classExtractionParser.transformSync(selector);

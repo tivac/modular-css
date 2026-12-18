@@ -2,6 +2,7 @@
   "name": "@modular-css/processor",
   "version": "29.3.3",
   "description": "A streamlined reinterpretation of CSS Modules",
+  "type": "module",
   "main": "./processor.js",
   "repository": {
     "type": "git",

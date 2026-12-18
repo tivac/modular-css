@@ -1,13 +1,16 @@
-const { describe, it, beforeEach } = require("node:test");
+import { describe, it, beforeEach } from "node:test";
+import path from "node:path";
 
-const postcss = require("postcss");
-const dedent = require("dedent");
+import postcss from "postcss";
+import dedent from "dedent";
 
-const namer = require("@modular-css/test-utils/namer.js");
-const relative = require("@modular-css/test-utils/relative.js");
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import namer from "@modular-css/test-utils/namer.js";
+import relative from "@modular-css/test-utils/relative.js";
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const Processor = require("../processor.js");
+import Processor from "../processor.js";
+
+const specimen = (file) => path.join(import.meta.dirname, "specimens", file);
 
 describe("@modular-css/processor", () => {
     describe("API", () => {
@@ -58,7 +61,7 @@ describe("@modular-css/processor", () => {
 
             it("should process an absolute file", async (t) => {
                 const { exports : compositions, details } = await processor.file(
-                    require.resolve("./specimens/simple.css")
+                    specimen("simple.css")
                 );
 
                 t.assert.snapshot(compositions);
@@ -68,8 +71,8 @@ describe("@modular-css/processor", () => {
 
             it("should wait for dependencies to be processed before composing", async (t) => {
                 const results = await Promise.all([
-                    processor.file(require.resolve("./specimens/overlapping/entry1.css")),
-                    processor.file(require.resolve("./specimens/overlapping/entry2.css")),
+                    processor.file(specimen("overlapping/entry1.css")),
+                    processor.file(specimen("overlapping/entry2.css")),
                 ]);
 
                 t.assert.snapshot(results.map((result) => result.exports));
@@ -121,7 +124,7 @@ describe("@modular-css/processor", () => {
                     ".wooga { }"
                 );
 
-                processor.remove(require.resolve("./specimens/simple.css"));
+                processor.remove(specimen("simple.css"));
 
                 t.assert.snapshot(relative(processor.fileDependencies()));
             });
@@ -178,7 +181,7 @@ describe("@modular-css/processor", () => {
                     ".wooga { }"
                 );
 
-                processor.invalidate(require.resolve("./specimens/simple.css"));
+                processor.invalidate(specimen("simple.css"));
 
                 t.assert.snapshot(status(processor.files));
             });
@@ -226,7 +229,7 @@ describe("@modular-css/processor", () => {
                 await processor.file("./packages/processor/test/specimens/start.css");
 
                 t.assert.snapshot(
-                    relative(processor.fileDependencies(require.resolve("./specimens/start.css")))
+                    relative(processor.fileDependencies(specimen("start.css")))
                 );
             });
 
@@ -255,7 +258,7 @@ describe("@modular-css/processor", () => {
                 await processor.file("./packages/processor/test/specimens/start.css");
 
                 t.assert.snapshot(
-                    relative(processor.fileDependents(require.resolve("./specimens/local.css")))
+                    relative(processor.fileDependents(specimen("local.css")))
                 );
             });
 
@@ -358,7 +361,7 @@ describe("@modular-css/processor", () => {
 
                 const result = await processor.output({
                     files : [
-                        require.resolve("./specimens/start.css"),
+                        specimen("start.css"),
                     ],
                 });
 
@@ -419,7 +422,7 @@ describe("@modular-css/processor", () => {
 
         describe(".compositions", () => {
             it("should return compositions for loaded files", async (t) => {
-                await processor.file(require.resolve("./specimens/start.css"));
+                await processor.file(specimen("start.css"));
 
                 t.assert.snapshot(processor.compositions);
             });
@@ -440,7 +443,7 @@ describe("@modular-css/processor", () => {
                 t.assert.snapshot(
                     relative([
                         processor.resolve(
-                            require.resolve("./specimens/start.css"),
+                            specimen("start.css"),
                             "./local.css"
                         ),
                     ])
@@ -459,7 +462,7 @@ describe("@modular-css/processor", () => {
                 t.assert.snapshot(
                     relative([
                         processor.resolve(
-                            require.resolve("./specimens/start.css"),
+                            specimen("start.css"),
                             "./local.css"
                         ),
                     ])

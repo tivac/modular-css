@@ -1,12 +1,14 @@
-const { describe, it, beforeEach } = require("node:test");
-const path = require("path");
+import { describe, it, beforeEach } from "node:test";
+import path from "node:path";
 
-const dedent = require("dedent");
+import dedent from "dedent";
 
-const namer  = require("@modular-css/test-utils/namer.js");
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import namer from "@modular-css/test-utils/namer.js";
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const Processor = require("../processor.js");
+import Processor from "../processor.js";
+
+const specimen = (file) => path.join(import.meta.dirname, "specimens", file);
 
 describe("@modular-css/processor", () => {
     // eslint-disable-next-line max-statements -- there's a lotta tests dude
@@ -42,7 +44,7 @@ describe("@modular-css/processor", () => {
         it("should fail if a composition references a non-existant class in another file", async (t) => {
             await t.assert.rejects(
                 async () => processor.string(
-                    path.join(__dirname, "specimens/invalid-external-composition.css"),
+                    specimen("invalid-external-composition.css"),
                     `.a { composes: nope from "./simple.css"; }`
                 ),
                 /Invalid composes reference, \.nope does not exist in packages\/processor\/test\/specimens\/simple\.css/
@@ -70,9 +72,9 @@ describe("@modular-css/processor", () => {
 
             await t.assert.rejects(
                 async () => processor2.file(
-                    require.resolve("./specimens/composes/external-composes-single-declaration.css")
+                    specimen("composes/external-composes-single-declaration.css")
                 ),
-                `no such file or directory, open '${require.resolve("./specimens/deps/classes.css")}a'`
+                `no such file or directory, open '${specimen("deps/classes.css")}a'`
             );
         });
 
@@ -291,7 +293,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should compose from other files in single declaration", async (t) => {
-            await processor.file(require.resolve("./specimens/composes/external-composes-single-declaration.css"));
+            await processor.file(specimen("composes/external-composes-single-declaration.css"));
 
             const { compositions } = await processor.output();
 
@@ -299,7 +301,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should compose from other files in multiple declarations", async (t) => {
-            await processor.file(require.resolve("./specimens/composes/external-composes-multiple-declarations.css"));
+            await processor.file(specimen("composes/external-composes-multiple-declarations.css"));
 
             const { compositions } = await processor.output();
 
@@ -307,7 +309,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should compose locally and from other files", async (t) => {
-            await processor.file(require.resolve("./specimens/composes/external-first-and-local-second-composes.css"));
+            await processor.file(specimen("composes/external-first-and-local-second-composes.css"));
 
             const { compositions } = await processor.output();
 
@@ -315,7 +317,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should compose from other files and locally", async (t) => {
-            await processor.file(require.resolve("./specimens/composes/external-second-and-local-first-composes.css"));
+            await processor.file(specimen("composes/external-second-and-local-first-composes.css"));
 
             const { compositions } = await processor.output();
 
@@ -323,7 +325,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should compose from other files in multiple declarations via local compose", async (t) => {
-            await processor.file(require.resolve("./specimens/composes/external-compose-via-local-compose.css"));
+            await processor.file(specimen("composes/external-compose-via-local-compose.css"));
 
             const { compositions } = await processor.output();
 
@@ -331,7 +333,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should compose from other files in multiple declarations via local compose 2", async (t) => {
-            await processor.file(require.resolve("./specimens/composes/external-compose-via-local-compose2.css"));
+            await processor.file(specimen("composes/external-compose-via-local-compose2.css"));
 
             const { compositions } = await processor.output();
 
@@ -339,7 +341,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should compose from other files in multiple declarations via local compose 3", async (t) => {
-            await processor.file(require.resolve("./specimens/composes/external-compose-via-local-compose3.css"));
+            await processor.file(specimen("composes/external-compose-via-local-compose3.css"));
 
             const { compositions } = await processor.output();
 
@@ -347,7 +349,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should compose from other files in multiple declarations via local compose 4", async (t) => {
-            await processor.file(require.resolve("./specimens/composes/external-compose-via-local-compose4.css"));
+            await processor.file(specimen("composes/external-compose-via-local-compose4.css"));
 
             const { compositions } = await processor.output();
 

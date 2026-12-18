@@ -1,14 +1,12 @@
-"use strict";
-
-const value = require("postcss-value-parser");
-const parser = require("../../parsers/values.js");
+import value from "postcss-value-parser";
+import { parse } from "../../parsers/values.js";
 
 const plugin = "modular-css-values-local";
 
 const _cache = new Map();
 
 // Find @value fooga: wooga entries & catalog/remove them
-module.exports = () => ({
+const valuesLocal = () => ({
     postcssPlugin: plugin,
 
     prepare({ opts }) {
@@ -22,7 +20,7 @@ module.exports = () => ({
                     let parsed;
 
                     try {
-                        parsed = _cache.get(rule.params) ?? parser.parse(rule.params);
+                        parsed = _cache.get(rule.params) ?? parse(rule.params);
 
                         _cache.set(rule.params, parsed);
                     } catch(_e) {
@@ -69,4 +67,6 @@ module.exports = () => ({
     },
 });
 
-module.exports.postcss = true;
+valuesLocal.postcss = true;
+
+export default valuesLocal;

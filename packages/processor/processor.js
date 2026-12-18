@@ -1,57 +1,47 @@
-"use strict";
+import fs from "fs";
+import mod from "module";
+import path from "path";
 
-const mod = require("node:module");
-const path = require("path");
+import { DepGraph } from "dependency-graph";
+import postcss from "postcss";
+import slug from "unique-slug";
+import postcssUrl from "postcss-url";
 
-const Graph = require("dependency-graph").DepGraph;
-const postcss = require("postcss");
-const slug = require("unique-slug");
-const postcssUrl = require("postcss-url");
+import { compositions, fileCompositions } from "./lib/output.js";
+import relative from "./lib/relative.js";
+import tiered from "./lib/graph-tiers.js";
+import normalize from "./lib/normalize.js";
+import { resolvers } from "./lib/resolve.js";
 
-const { compositions, fileCompositions } = require("./lib/output.js");
+import pluginAtComposes from "./plugins/at-composes.js";
+import pluginComposition from "./plugins/composition.js";
+import pluginExternals from "./plugins/externals.js";
+import pluginGraphNodes from "./plugins/before/graph-nodes.js";
+import pluginScoping from "./plugins/scoping.js";
+import pluginValuesImport from "./plugins/values-import.js";
+import pluginValuesLocal from "./plugins/before/values-local.js";
+import pluginValuesReplace from "./plugins/values-replace.js";
 
-const relative = require("./lib/relative.js");
-const tiered = require("./lib/graph-tiers.js");
-const normalize = require("./lib/normalize.js");
-const { resolvers } = require("./lib/resolve.js");
-
-const pluginAtComposes = require("./plugins/at-composes.js");
-const pluginComposition = require("./plugins/composition.js");
-const pluginExternals = require("./plugins/externals.js");
-const pluginGraphNodes = require("./plugins/before/graph-nodes.js");
-const pluginScoping = require("./plugins/scoping.js");
-const pluginValuesImport = require("./plugins/values-import.js");
-const pluginValuesLocal = require("./plugins/before/values-local.js");
-const pluginValuesReplace = require("./plugins/values-replace.js");
-
-const keys = require("./lib/keys.js");
+import {
+    FILE_PREFIX,
+    SELECTOR_PREFIX,
+    VALUE_PREFIX,
+    cleanPrefix,
+    fileKey,
+    filterByPrefix,
+    isFile,
+    isSelector,
+    isValue,
+    selectorKey,
+    valueKey,
+} from "./lib/keys.js";
 
 // Try to enable V8 compile cache for faster loading
 mod.enableCompileCache?.();
 
-const {
-    selectorKey,
-    fileKey,
-    valueKey,
-
-    filterByPrefix,
-
-    FILE_PREFIX,
-} = keys;
-
-let fs;
-
 const noop = () => true;
 
-const defaultLoadFile = (id) => {
-    if(!fs) {
-        const name = "fs";
-
-        fs = require(name);
-    }
-
-    return fs.readFileSync(id, "utf8");
-};
+const defaultLoadFile = (id) => fs.readFileSync(id, "utf8");
 
 const params = (processor, args) => {
     const { _options } = processor;
@@ -100,8 +90,9 @@ class Processor {
             options.cwd = path.resolve(options.cwd);
         }
 
+        // TODO: Remove after a while
         if(typeof options.namer === "string") {
-            options.namer = require(options.namer)();
+            throw new TypeError("The namer option must be a function, not a string");
         }
 
         if(typeof options.namer !== "function") {
@@ -119,7 +110,7 @@ class Processor {
         this._normalize = normalize.bind(null, this._options.cwd);
 
         this._files = Object.create(null);
-        this._graph = new Graph();
+        this._graph = new DepGraph();
         this._ids = new Map();
         this._warnings = [];
 
@@ -709,6 +700,18 @@ class Processor {
 }
 
 // Static exports of key.js functionality
-Object.assign(Processor, keys);
+Object.assign(Processor, {
+    FILE_PREFIX,
+    SELECTOR_PREFIX,
+    VALUE_PREFIX,
+    cleanPrefix,
+    fileKey,
+    filterByPrefix,
+    isFile,
+    isSelector,
+    isValue,
+    selectorKey,
+    valueKey,
+});
 
-module.exports = Processor;
+export { Processor as default, Processor as "module.exports" };

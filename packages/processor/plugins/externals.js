@@ -1,14 +1,12 @@
-"use strict";
+import selector from "postcss-selector-parser";
 
-const selector = require("postcss-selector-parser");
-
-const parser = require("../parsers/external.js");
+import { parse } from "../parsers/external.js";
 
 const _cache = new Map();
 
 // Find :external(<rule> from <file>) references and update them to be
 // the namespaced selector instead
-module.exports = () => ({
+const externals = () => ({
     postcssPlugin: "modular-css-externals",
 
     prepare(result) {
@@ -17,7 +15,7 @@ module.exports = () => ({
         const process = (rule, pseudo) => {
             const params = pseudo.nodes.toString();
 
-            const parsed = _cache.get(params) ?? parser.parse(params);
+            const parsed = _cache.get(params) ?? parse(params);
 
             _cache.set(params, parsed);
 
@@ -62,4 +60,6 @@ module.exports = () => ({
     },
 });
 
-module.exports.postcss = true;
+externals.postcss = true;
+
+export default externals;

@@ -1,15 +1,16 @@
-const { describe, it } = require("node:test");
+import { describe, it } from "node:test";
+import path from "node:path";
 
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const Processor = require("../../processor.js");
+import Processor from "../../processor.js";
 
 describe("/issues", () => {
     describe("/261", () => {
         it("should allow colons in rules that also use :external()", async (t) => {
             const processor = new Processor();
             
-            await processor.file(require.resolve("./specimens/261/2.css"));
+            await processor.file(path.join(import.meta.dirname, "specimens/261/2.css"));
 
             const { css } = await processor.output();
 

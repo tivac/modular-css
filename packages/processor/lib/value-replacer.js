@@ -1,4 +1,4 @@
-const valueParser = require("postcss-value-parser");
+import valueParser from "postcss-value-parser";
 
 const replacer = (thing, prop, values) => {
     const parseResult = valueParser(thing[prop]);
@@ -26,4 +26,4 @@ const replacer = (thing, prop, values) => {
     }
 };
 
-module.exports = replacer;
+export default replacer;

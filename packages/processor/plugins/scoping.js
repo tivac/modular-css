@@ -1,10 +1,8 @@
-"use strict";
+import selectorParser from "postcss-selector-parser";
+import valueParser from "postcss-value-parser";
 
-const selectorParser = require("postcss-selector-parser");
-const valueParser = require("postcss-value-parser");
-
-const identifiers = require("../lib/identifiers.js");
-const { isStamped, stamp } = require("../lib/stamp.js");
+import { animations, keyframes as keyframesPattern } from "../lib/identifiers.js";
+import { isStamped, stamp } from "../lib/stamp.js";
 
 const reuse  = "Unable to re-use the same selector for global & local";
 const plugin = "modular-css-scoping";
@@ -13,14 +11,14 @@ const plugin = "modular-css-scoping";
 const rename = ({ name }, { type, value }) => {
     if(type === "class" ||
        type === "id" ||
-       (name && name.search(identifiers.keyframes) > -1)) {
+       (name && name.search(keyframesPattern) > -1)) {
         return value;
     }
 
     return false;
 };
 
-module.exports = () => ({
+const scoping = () => ({
     postcssPlugin : plugin,
 
     prepare(result) {
@@ -104,7 +102,7 @@ module.exports = () => ({
                 // Has to be done via .walk() API so that it happens before
                 // animation declarations are parsed, otherwise we don't know
                 // which part to update w/o building a smarter parser
-                root.walkAtRules(identifiers.keyframes, (rule) => {
+                root.walkAtRules(keyframesPattern, (rule) => {
                     if(isStamped(rule)) {
                         return;
                     }
@@ -144,7 +142,7 @@ module.exports = () => ({
             // Also scope @keyframes rules so they don't leak globally
             // AtRule(rule) {
             //     // Don't re-scope rules, and only care about @keyframes or prefixed variations
-            //     if(!identifiers.keyframes.test(rule.name) || isStamped(rule)) {
+            //     if(!keyframesPattern.test(rule.name) || isStamped(rule)) {
             //         return;
             //     }
 
@@ -160,7 +158,7 @@ module.exports = () => ({
 
             // Replace animation/animation-name entries with scoped @keyframes references
             Declaration(decl) {
-                if(!identifiers.animations.test(decl.prop) || isStamped(decl)) {
+                if(!animations.test(decl.prop) || isStamped(decl)) {
                     return;
                 }
     
@@ -190,4 +188,6 @@ module.exports = () => ({
     },
 });
 
-module.exports.postcss = true;
+scoping.postcss = true;
+
+export default scoping;

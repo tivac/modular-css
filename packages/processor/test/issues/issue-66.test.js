@@ -1,6 +1,6 @@
-const { describe, it } = require("node:test");
+import { describe, it } from "node:test";
 
-const Processor = require("../../processor.js");
+import Processor from "../../processor.js";
 
 describe("/issues", () => {
     describe("/66", () => {

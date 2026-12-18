@@ -1,10 +1,12 @@
-const { describe, it, beforeEach } = require("node:test");
+import { describe, it, beforeEach } from "node:test";
 
-const path = require("path");
-const dedent = require("dedent");
-const namer = require("@modular-css/test-utils/namer.js");
-const Processor = require("../processor.js");
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import path from "node:path";
+import dedent from "dedent";
+import namer from "@modular-css/test-utils/namer.js";
+import Processor from "../processor.js";
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
+
+const specimen = (file) => path.join(import.meta.dirname, "specimens", file);
 
 describe("@modular-css/processor", () => {
     describe("values", () => {
@@ -133,7 +135,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should support importing variables from a file", async (t) => {
-            await processor.file(require.resolve("./specimens/value-import.css"));
+            await processor.file(specimen("value-import.css"));
 
             const { css } = await processor.output();
 
@@ -141,7 +143,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should support exporting imported variables", async (t) => {
-            await processor.file(require.resolve("./specimens/value-export.css"));
+            await processor.file(specimen("value-export.css"));
 
             const { css } = await processor.output();
 
@@ -149,7 +151,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should support value composition", async (t) => {
-            await processor.file(require.resolve("./specimens/value-composition.css"));
+            await processor.file(specimen("value-composition.css"));
 
             const { css } = await processor.output();
 
@@ -157,7 +159,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should support value namespaces", async (t) => {
-            await processor.file(require.resolve("./specimens/value-namespace.css"));
+            await processor.file(specimen("value-namespace.css"));
 
             const { css } = await processor.output();
 
@@ -180,7 +182,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should support value replacement in :external(...)", async (t) => {
-            await processor.file(require.resolve("./specimens/externals.css"));
+            await processor.file(specimen("externals.css"));
 
             const { css } = await processor.output();
 
@@ -188,7 +190,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should support value aliasing", async (t) => {
-            await processor.file(require.resolve("./specimens/value-alias.css"));
+            await processor.file(specimen("value-alias.css"));
 
             const { css } = await processor.output();
 
@@ -196,7 +198,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should support several layers of value references", async (t) => {
-            await processor.file(require.resolve("./specimens/value-references.css"));
+            await processor.file(specimen("value-references.css"));
 
             const { css } = await processor.output();
 
@@ -204,7 +206,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should support layers of namespaced value references", async (t) => {
-            await processor.file(require.resolve("./specimens/deep-namespace/a.css"));
+            await processor.file(specimen("deep-namespace/a.css"));
 
             const { css } = await processor.output();
 
@@ -212,7 +214,7 @@ describe("@modular-css/processor", () => {
         });
         
         it("should expand namespaced value references (#1020)", async (t) => {
-            await processor.file(require.resolve("./specimens/namespace-expansion/a.css"));
+            await processor.file(specimen("namespace-expansion/a.css"));
 
             const { css } = await processor.output();
 

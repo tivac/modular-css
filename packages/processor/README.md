@@ -18,7 +18,8 @@ The core functionality of [`modular-css`](https://npmjs.com/modular-css) exposed
 Instantiate a new `Processor` instance, call it's `.file(<path>)` or `.string(<name>, <contents>)` methods, and then use the returned Promise to get access to the results/output.
 
 ```js
-const Processor = require("@modular-css/processor");
+import Processor from "@modular-css/processor";
+
 const processor = new Processor({
     // See "API Options" for valid options to pass to the Processor constructor
 });
@@ -94,8 +95,10 @@ Returns an array of file paths. Accepts a single file argument to get the depend
 Specify an array of PostCSS plugins to be run against each file before it is processed.
 
 ```js
+import postcssImport from "postcss-import";
+
 new Processor({
-    before : [ require("postcss-import") ]
+    before : [ postcssImport ]
 });
 ```
 
@@ -106,8 +109,10 @@ Specify an array of PostCSS plugins to be run after files are processed, but bef
 **By default** [`postcss-url`](https://www.npmjs.com/package/postcss-url) is used in `after` mode.
 
 ```js
+import somePlugin from "postcss-someplugin";
+
 new Processor({
-    after : [ require("postcss-someplugin") ]
+    after : [ somePlugin ]
 });
 ```
 
@@ -116,8 +121,10 @@ new Processor({
 Specify an array of PostCSS plugins to be run against the complete combined CSS.
 
 ```js
+import cssnano from "cssnano";
+
 new Processor({
-    done : [ require("cssnano")()]
+    done : [ cssnano() ]
 });
 ```
 
@@ -147,7 +154,7 @@ new Processor({
 
 ### `namer`
 
-Specify a function (that takes `filename` & `selector` as arguments to produce scoped selectors.
+Specify a function that takes `filename` and `selector` as arguments to produce scoped selectors. Passing a string throws a `TypeError`. Omitting `namer` or passing any other non-function value uses the default.
 
 **Default**: Function that returns `"mc" + unique-slug(<file>) + "_" + selector`
 
@@ -173,13 +180,15 @@ If you want to provide your own file resolution logic you can pass an array of r
 
 Resolver functions should either return an absolute path or a falsey value. They must also be synchronous.
 
-**Default**: See [/processor/lib/resolve.js](https://github.com/tivac/modular-css/blob/main/packages/processor/lib/resolve.js#L7) for the default implementation.
+**Default**: See [/processor/lib/resolve.js](https://github.com/tivac/modular-css/blob/main/packages/processor/lib/resolve.js#L5) for the default implementation.
 
 ```js
+import pathResolver from "@modular-css/path-resolver";
+
 new Processor({
     resolvers : [
         (src, file, resolve) => ...,
-        require("@modular-css/path-resolver")(
+        pathResolver(
             "./some/other/path"
         )
     ]

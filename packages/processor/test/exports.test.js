@@ -1,9 +1,9 @@
-const { describe, it, beforeEach } = require("node:test");
+import { describe, it, beforeEach } from "node:test";
 
-const dedent = require("dedent");
+import dedent from "dedent";
 
-const namer  = require("@modular-css/test-utils/namer.js");
-const Processor = require("../processor.js");
+import namer from "@modular-css/test-utils/namer.js";
+import Processor from "../processor.js";
 
 describe("@modular-css/processor", () => {
     describe("exports", () => {

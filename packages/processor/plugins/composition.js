@@ -1,12 +1,10 @@
-"use strict";
+import createParser from "postcss-selector-parser";
 
-const createParser = require("postcss-selector-parser");
+import { parse as parseSelector } from "../lib/identifiers.js";
+import { selectorKey, fileKey } from "../lib/keys.js";
+import relative from "../lib/relative.js";
 
-const identifiers = require("../lib/identifiers.js");
-const { selectorKey, fileKey } = require("../lib/keys.js");
-const relative = require("../lib/relative.js");
-
-const parser = require("../parsers/composes.js");
+import { parse } from "../parsers/composes.js";
 
 const _cache = new Map();
 
@@ -23,7 +21,7 @@ const validationParser = createParser((selectors) => {
 
 const plugin = "modular-css-composition";
 
-module.exports = () => ({
+const composition = () => ({
     postcssPlugin: plugin,
 
     prepare(result) {
@@ -59,7 +57,7 @@ module.exports = () => ({
                         )
                     );
 
-                    const parsed = _cache.get(value) ?? parser.parse(value);
+                    const parsed = _cache.get(value) ?? parse(value);
 
                     _cache.set(value, parsed);
 
@@ -101,7 +99,7 @@ module.exports = () => ({
                         }
 
                         // Go get all the classes from the parent selector
-                        const classSelectors = parent.selectors.map(identifiers.parse);
+                        const classSelectors = parent.selectors.map(parseSelector);
 
                         // Update graph with all the dependency information
                         for(const parts of classSelectors) {
@@ -139,4 +137,6 @@ module.exports = () => ({
     },
 });
 
-module.exports.postcss = true;
+composition.postcss = true;
+
+export default composition;

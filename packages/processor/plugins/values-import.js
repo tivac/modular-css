@@ -1,15 +1,13 @@
-"use strict";
+import { parse } from "../parsers/values.js";
 
-const parser = require("../parsers/values.js");
-
-const valueReplacer = require("../lib/value-replacer.js");
+import valueReplacer from "../lib/value-replacer.js";
 
 const plugin = "modular-css-values-import";
 
 const _cache = new Map();
 
 // Find @value entries & catalog/remove them
-module.exports = () => ({
+const valuesImport = () => ({
     postcssPlugin: plugin,
 
     prepare(result) {
@@ -20,7 +18,7 @@ module.exports = () => ({
             AtRule: {
                 // eslint-disable-next-line max-statements -- too much state passing to extract
                 value(rule) {
-                    const parsed = _cache.get(rule.params) ?? parser.parse(rule.params);
+                    const parsed = _cache.get(rule.params) ?? parse(rule.params);
 
                     _cache.set(rule.params, parsed);
 
@@ -131,4 +129,6 @@ module.exports = () => ({
     },
 });
 
-module.exports.postcss = true;
+valuesImport.postcss = true;
+
+export default valuesImport;

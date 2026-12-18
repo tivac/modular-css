@@ -1,11 +1,12 @@
-const { describe, it, beforeEach } = require("node:test");
+import { describe, it, beforeEach } from "node:test";
+import path from "node:path";
 
-const dedent = require("dedent");
+import dedent from "dedent";
 
-const namer  = require("@modular-css/test-utils/namer.js");
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import namer from "@modular-css/test-utils/namer.js";
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const Processor = require("../processor.js");
+import Processor from "../processor.js";
 
 describe("@modular-css/processor", () => {
     describe("externals", () => {
@@ -30,7 +31,7 @@ describe("@modular-css/processor", () => {
         });
 
         it("should fail on bad class references", async (t) => {
-            const invalid = require.resolve("./specimens/externals-invalid.css");
+            const invalid = path.join(import.meta.dirname, "specimens/externals-invalid.css");
             
             await t.assert.rejects(
                 async () => processor.file(invalid),

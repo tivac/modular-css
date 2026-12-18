@@ -1,19 +1,17 @@
-"use strict";
+import selectorParser from "postcss-selector-parser";
 
-const selectorParser = require("postcss-selector-parser");
+import { parse as parseAtComposes } from "../../parsers/at-composes.js";
+import { parse as parseComposes } from "../../parsers/composes.js";
+import { parse as parseExternal } from "../../parsers/external.js";
+import { parse as parseValues } from "../../parsers/values.js";
 
-const atcomposesParser = require("../../parsers/at-composes.js");
-const composes = require("../../parsers/composes.js");
-const external = require("../../parsers/external.js");
-const values = require("../../parsers/values.js");
-
-const identifiers = require("../../lib/identifiers.js");
+import { externals as externalPattern, parse as parseSelector } from "../../lib/identifiers.js";
 
 const plugin = "modular-css-graph-nodes";
 
 const _cache = new Map();
 
-module.exports = () => ({
+const graphNodes = () => ({
     postcssPlugin: plugin,
 
     prepare({ opts }) {
@@ -23,7 +21,7 @@ module.exports = () => ({
             let parsed;
 
             try {
-                parsed = _cache.get(value) ?? parser.parse(value);
+                parsed = _cache.get(value) ?? parser(value);
 
                 _cache.set(value, parsed);
             } catch(e) {
@@ -51,7 +49,7 @@ module.exports = () => ({
                 return processor._addDependency(from, dependency, false, refs);
             }
 
-            const classes = new Set(identifiers.parse(rule.parent.selector));
+            const classes = new Set(parseSelector(rule.parent.selector));
 
             for(const selector of classes) {
                 processor._addDependency(from, dependency, selector, refs);
@@ -76,31 +74,33 @@ module.exports = () => ({
         return {
             AtRule: {
                 value(rule) {
-                    parse(values, rule, rule.params);
+                    parse(parseValues, rule, rule.params);
                 },
 
                 composes(rule) {
-                    parse(atcomposesParser, rule, rule.params);
+                    parse(parseAtComposes, rule, rule.params);
                 },
             },
 
             Rule(rule) {
-                if(!identifiers.externals.test(rule.selector)) {
+                if(!externalPattern.test(rule.selector)) {
                     return;
                 }
 
                 externals.transformSync(rule).forEach((inner) =>
-                    parse(external, rule, inner)
+                    parse(parseExternal, rule, inner)
                 );
             },
 
             Declaration: {
                 composes(rule) {
-                    parse(composes, rule, rule.value);
+                    parse(parseComposes, rule, rule.value);
                 },
             },
         };
     },
 });
 
-module.exports.postcss = true;
+graphNodes.postcss = true;
+
+export default graphNodes;

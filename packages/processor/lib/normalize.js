@@ -1,8 +1,6 @@
-"use strict";
+import path from "path";
 
-const path = require("path");
-
-module.exports = (cwd, file) => {
+export default (cwd, file) => {
     if(!path.isAbsolute(file)) {
         file = path.join(cwd, file);
     }

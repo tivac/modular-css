@@ -26,7 +26,7 @@ const generate = async () => {
     
             const parser = peg.generate(`${shared}\n${grammar}`, {
                 output            : "source",
-                format            : "commonjs",
+                format            : "es",
                 allowedStartRules : [ "start" ],
                 optimize          : "speed",
             });

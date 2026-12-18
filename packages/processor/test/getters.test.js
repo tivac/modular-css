@@ -1,10 +1,10 @@
-const { describe, it, beforeEach } = require("node:test");
+import { describe, it, beforeEach } from "node:test";
 
-const { DepGraph } = require("dependency-graph");
+import { DepGraph } from "dependency-graph";
 
-const namer    = require("@modular-css/test-utils/namer.js");
-const relative = require("@modular-css/test-utils/relative.js");
-const Processor = require("../processor.js");
+import namer from "@modular-css/test-utils/namer.js";
+import relative from "@modular-css/test-utils/relative.js";
+import Processor from "../processor.js";
 
 describe("@modular-css/processor", () => {
     describe("getters", () => {

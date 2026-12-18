@@ -1,13 +1,14 @@
-const { describe, it } = require("node:test");
-const path = require("path");
+import { describe, it } from "node:test";
+import path from "node:path";
 
-const dedent = require("dedent");
-const namer = require("@modular-css/test-utils/namer.js");
-const relative = require("@modular-css/test-utils/relative.js");
-const { logSpy, logSpyCalls } = require("@modular-css/test-utils/logs.js");
+import dedent from "dedent";
+import parser from "sugarss";
+import namer from "@modular-css/test-utils/namer.js";
+import relative from "@modular-css/test-utils/relative.js";
+import { logSpy, logSpyCalls } from "@modular-css/test-utils/logs.js";
 
-const Processor = require("../processor.js");
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import Processor from "../processor.js";
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
 const sync = (css) => css.append({ selector : "a" });
 
@@ -32,7 +33,7 @@ describe("@modular-css/processor", () => {
                 const { id } = await processor.file("./folder.css");
 
                 t.assert.strictEqual(processor.options.cwd, cwd);
-                t.assert.strictEqual(id, require.resolve("./specimens/folder/folder.css"));
+                t.assert.strictEqual(id, path.join(import.meta.dirname, "specimens/folder/folder.css"));
             });
 
             it("should accept a relative path but make it absolute", async (t) => {
@@ -43,7 +44,7 @@ describe("@modular-css/processor", () => {
                 const { id } = await processor.file("./folder.css");
 
                 t.assert.strictEqual(processor.options.cwd, path.resolve(cwd));
-                t.assert.strictEqual(id, require.resolve("./specimens/folder/folder.css"));
+                t.assert.strictEqual(id, path.join(import.meta.dirname, "specimens/folder/folder.css"));
             });
         });
 
@@ -64,17 +65,14 @@ describe("@modular-css/processor", () => {
                 t.assert.snapshot(details.processed.root.toResult().css);
             });
 
-            it("should require a namer if a string is passed", async (t) => {
-                const processor = new Processor({
-                    namer : "@modular-css/shortnames",
-                });
-
-                const result = await processor.string(
-                    "./test/specimens/simple.css",
-                    ".wooga { }"
+            it("should reject a string namer", (t) => {
+                t.assert.throws(
+                    () => new Processor({ namer : "@modular-css/shortnames" }),
+                    {
+                        name : "TypeError",
+                        message : "The namer option must be a function, not a string",
+                    }
                 );
-
-                t.assert.snapshot(result.exports);
             });
 
             it("should use the default naming function if a non-function is passed", async (t) => {
@@ -229,8 +227,6 @@ describe("@modular-css/processor", () => {
 
         describe("postcss options", () => {
             it("should support custom parsers", async (t) => {
-                const parser = require("sugarss");
-
                 const processor = new Processor({
                     postcss : {
                         parser,

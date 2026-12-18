@@ -1,11 +1,11 @@
-const { describe, it, beforeEach } = require("node:test");
+import { describe, it, beforeEach } from "node:test";
 
-const dedent = require("dedent");
+import dedent from "dedent";
 
-const namer = require("@modular-css/test-utils/namer.js");
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import namer from "@modular-css/test-utils/namer.js";
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const Processor = require("../processor.js");
+import Processor from "../processor.js";
 
 describe("@modular-css/processor", () => {
     describe("scoping", () => {

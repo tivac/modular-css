@@ -107,13 +107,13 @@ new Processor({
 
 ##### `namer`
 
-Specify a function (that takes `filename` & `selector` as arguments) to produce scoped selectors.
-
-Can also pass a string that will be `require()`'d and evaluated, it should return the namer function.
+Specify a function that takes `filename` and `selector` as arguments to produce scoped selectors. Passing a string throws a `TypeError`. Omitting `namer` or passing any other non-function value uses the default.
 
 **Default**: Function that returns `"mc" + unique-slug(<file>) + "_" + selector`
 
 ```javascript
+import shortnames from "@modular-css/shortnames";
+
 new Processor({
     namer : function(file, selector) {
         return file.replace(/[:\/\\ .]/g, "") + "_" + selector;
@@ -123,7 +123,7 @@ new Processor({
 // or
 
 new Processor({
-    namer : "@modular-css/shortnames"
+    namer : shortnames()
 });
 ```
 

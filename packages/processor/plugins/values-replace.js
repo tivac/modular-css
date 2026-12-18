@@ -1,12 +1,10 @@
-"use strict";
+import selectorParser from "postcss-selector-parser";
 
-const selectorParser = require("postcss-selector-parser");
+import valueReplacer from "../lib/value-replacer.js";
 
-const valueReplacer = require("../lib/value-replacer.js");
+import { externals } from "../lib/identifiers.js";
 
-const identifiers = require("../lib/identifiers.js");
-
-module.exports = () => ({
+const valuesReplace = () => ({
     postcssPlugin : "modular-css-values-replace",
 
     prepare({ opts }) {
@@ -44,7 +42,7 @@ module.exports = () => ({
 
             // Only replace in selectors if they use an :external() reference
             Rule(rule) {
-                if(!identifiers.externals.test(rule.selector)) {
+                if(!externals.test(rule.selector)) {
                     return;
                 }
                 
@@ -58,4 +56,6 @@ module.exports = () => ({
     },
 });
 
-module.exports.postcss = true;
+valuesReplace.postcss = true;
+
+export default valuesReplace;
