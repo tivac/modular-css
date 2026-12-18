@@ -8,19 +8,19 @@ import slug from "unique-slug";
 import postcssUrl from "postcss-url";
 
 import { compositions, fileCompositions } from "./lib/output.js";
-import relative from "./lib/relative.js";
-import tiered from "./lib/graph-tiers.js";
-import normalize from "./lib/normalize.js";
+import { relative } from "./lib/relative.js";
+import { tiered } from "./lib/graph-tiers.js";
+import { normalize } from "./lib/normalize.js";
 import { resolvers } from "./lib/resolve.js";
 
-import pluginAtComposes from "./plugins/at-composes.js";
-import pluginComposition from "./plugins/composition.js";
-import pluginExternals from "./plugins/externals.js";
-import pluginGraphNodes from "./plugins/before/graph-nodes.js";
-import pluginScoping from "./plugins/scoping.js";
-import pluginValuesImport from "./plugins/values-import.js";
-import pluginValuesLocal from "./plugins/before/values-local.js";
-import pluginValuesReplace from "./plugins/values-replace.js";
+import { atComposes as pluginAtComposes } from "./plugins/at-composes.js";
+import { composition as pluginComposition } from "./plugins/composition.js";
+import { externals as pluginExternals } from "./plugins/externals.js";
+import { graphNodes as pluginGraphNodes } from "./plugins/before/graph-nodes.js";
+import { scoping as pluginScoping } from "./plugins/scoping.js";
+import { valuesImport as pluginValuesImport } from "./plugins/values-import.js";
+import { valuesLocal as pluginValuesLocal } from "./plugins/before/values-local.js";
+import { valuesReplace as pluginValuesReplace } from "./plugins/values-replace.js";
 
 import {
     FILE_PREFIX,
@@ -74,7 +74,7 @@ const DEFAULTS = {
     exportGlobals : true,
 };
 
-class Processor {
+export class Processor {
     constructor(opts = {}) {
         const options = {
             __proto__ : null,
@@ -713,5 +713,3 @@ Object.assign(Processor, {
     selectorKey,
     valueKey,
 });
-
-export { Processor as default, Processor as "module.exports" };

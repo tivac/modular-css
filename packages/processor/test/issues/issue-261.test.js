@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-import Processor from "../../processor.js";
+import { Processor } from "../../processor.js";
 
 describe("/issues", () => {
     describe("/261", () => {

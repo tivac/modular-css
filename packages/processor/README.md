@@ -18,7 +18,7 @@ The core functionality of [`modular-css`](https://npmjs.com/modular-css) exposed
 Instantiate a new `Processor` instance, call it's `.file(<path>)` or `.string(<name>, <contents>)` methods, and then use the returned Promise to get access to the results/output.
 
 ```js
-import Processor from "@modular-css/processor";
+import { Processor } from "@modular-css/processor";
 
 const processor = new Processor({
     // See "API Options" for valid options to pass to the Processor constructor
@@ -183,7 +183,7 @@ Resolver functions should either return an absolute path or a falsey value. They
 **Default**: See [/processor/lib/resolve.js](https://github.com/tivac/modular-css/blob/main/packages/processor/lib/resolve.js#L5) for the default implementation.
 
 ```js
-import pathResolver from "@modular-css/path-resolver";
+import { pathResolver } from "@modular-css/path-resolver";
 
 new Processor({
     resolvers : [

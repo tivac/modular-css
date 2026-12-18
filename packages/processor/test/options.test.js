@@ -3,11 +3,11 @@ import path from "node:path";
 
 import dedent from "dedent";
 import parser from "sugarss";
-import namer from "@modular-css/test-utils/namer.js";
-import relative from "@modular-css/test-utils/relative.js";
+import { namer } from "@modular-css/test-utils/namer.js";
+import { relative } from "@modular-css/test-utils/relative.js";
 import { logSpy, logSpyCalls } from "@modular-css/test-utils/logs.js";
 
-import Processor from "../processor.js";
+import { Processor } from "../processor.js";
 import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
 const sync = (css) => css.append({ selector : "a" });

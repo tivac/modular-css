@@ -2,8 +2,8 @@ import { describe, it, beforeEach } from "node:test";
 
 import path from "node:path";
 import dedent from "dedent";
-import namer from "@modular-css/test-utils/namer.js";
-import Processor from "../processor.js";
+import { namer } from "@modular-css/test-utils/namer.js";
+import { Processor } from "../processor.js";
 import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
 const specimen = (file) => path.join(import.meta.dirname, "specimens", file);

@@ -1,7 +1,7 @@
 const leaves = (graph) => graph.overallOrder(true);
 
 // Clone the graph and break the graph into tiers for further processing
-export default (graph) => {
+export const tiered = (graph) => {
     const clone = graph.clone();
     const tiers = [];
 

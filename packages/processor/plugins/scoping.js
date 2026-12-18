@@ -18,7 +18,7 @@ const rename = ({ name }, { type, value }) => {
     return false;
 };
 
-const scoping = () => ({
+export const scoping = () => ({
     postcssPlugin : plugin,
 
     prepare(result) {
@@ -189,5 +189,3 @@ const scoping = () => ({
 });
 
 scoping.postcss = true;
-
-export default scoping;

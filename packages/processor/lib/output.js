@@ -1,4 +1,4 @@
-import relative from "./relative.js";
+import { relative } from "./relative.js";
 import { selectorKey } from "./keys.js";
 
 export const join = (value) => value.join(" ");

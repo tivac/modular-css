@@ -4,11 +4,11 @@ import path from "node:path";
 import postcss from "postcss";
 import dedent from "dedent";
 
-import namer from "@modular-css/test-utils/namer.js";
-import relative from "@modular-css/test-utils/relative.js";
+import { namer } from "@modular-css/test-utils/namer.js";
+import { relative } from "@modular-css/test-utils/relative.js";
 import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-import Processor from "../processor.js";
+import { Processor } from "../processor.js";
 
 const specimen = (file) => path.join(import.meta.dirname, "specimens", file);
 

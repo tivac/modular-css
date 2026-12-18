@@ -2,7 +2,7 @@ import createParser from "postcss-selector-parser";
 
 import { parse as parseSelector } from "../lib/identifiers.js";
 import { selectorKey, fileKey } from "../lib/keys.js";
-import relative from "../lib/relative.js";
+import { relative } from "../lib/relative.js";
 
 import { parse } from "../parsers/composes.js";
 
@@ -21,7 +21,7 @@ const validationParser = createParser((selectors) => {
 
 const plugin = "modular-css-composition";
 
-const composition = () => ({
+export const composition = () => ({
     postcssPlugin: plugin,
 
     prepare(result) {
@@ -138,5 +138,3 @@ const composition = () => ({
 });
 
 composition.postcss = true;
-
-export default composition;

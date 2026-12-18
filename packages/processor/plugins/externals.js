@@ -6,7 +6,7 @@ const _cache = new Map();
 
 // Find :external(<rule> from <file>) references and update them to be
 // the namespaced selector instead
-const externals = () => ({
+export const externals = () => ({
     postcssPlugin: "modular-css-externals",
 
     prepare(result) {
@@ -61,5 +61,3 @@ const externals = () => ({
 });
 
 externals.postcss = true;
-
-export default externals;

@@ -6,7 +6,7 @@ const plugin = "modular-css-values-local";
 const _cache = new Map();
 
 // Find @value fooga: wooga entries & catalog/remove them
-const valuesLocal = () => ({
+export const valuesLocal = () => ({
     postcssPlugin: plugin,
 
     prepare({ opts }) {
@@ -68,5 +68,3 @@ const valuesLocal = () => ({
 });
 
 valuesLocal.postcss = true;
-
-export default valuesLocal;

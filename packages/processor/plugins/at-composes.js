@@ -6,7 +6,7 @@ const plugin = "modular-css-at-composes";
 
 const _cache = new Map();
 
-const atComposes = () => ({
+export const atComposes = () => ({
     postcssPlugin: plugin,
 
     prepare(result) {
@@ -58,5 +58,3 @@ const atComposes = () => ({
 });
 
 atComposes.postcss = true;
-
-export default atComposes;

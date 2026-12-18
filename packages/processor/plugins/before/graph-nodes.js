@@ -11,7 +11,7 @@ const plugin = "modular-css-graph-nodes";
 
 const _cache = new Map();
 
-const graphNodes = () => ({
+export const graphNodes = () => ({
     postcssPlugin: plugin,
 
     prepare({ opts }) {
@@ -102,5 +102,3 @@ const graphNodes = () => ({
 });
 
 graphNodes.postcss = true;
-
-export default graphNodes;

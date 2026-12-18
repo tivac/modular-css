@@ -1,10 +1,10 @@
 import { describe, it, beforeEach } from "node:test";
 import path from "node:path";
 
-import namer from "@modular-css/test-utils/namer.js";
+import { namer } from "@modular-css/test-utils/namer.js";
 import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-import Processor from "../processor.js";
+import { Processor } from "../processor.js";
 
 describe("@modular-css/processor", () => {
     describe("unicode", () => {

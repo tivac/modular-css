@@ -1,13 +1,13 @@
 import { parse } from "../parsers/values.js";
 
-import valueReplacer from "../lib/value-replacer.js";
+import { valueReplacer } from "../lib/value-replacer.js";
 
 const plugin = "modular-css-values-import";
 
 const _cache = new Map();
 
 // Find @value entries & catalog/remove them
-const valuesImport = () => ({
+export const valuesImport = () => ({
     postcssPlugin: plugin,
 
     prepare(result) {
@@ -130,5 +130,3 @@ const valuesImport = () => ({
 });
 
 valuesImport.postcss = true;
-
-export default valuesImport;

@@ -1,10 +1,10 @@
 import selectorParser from "postcss-selector-parser";
 
-import valueReplacer from "../lib/value-replacer.js";
+import { valueReplacer } from "../lib/value-replacer.js";
 
 import { externals } from "../lib/identifiers.js";
 
-const valuesReplace = () => ({
+export const valuesReplace = () => ({
     postcssPlugin : "modular-css-values-replace",
 
     prepare({ opts }) {
@@ -57,5 +57,3 @@ const valuesReplace = () => ({
 });
 
 valuesReplace.postcss = true;
-
-export default valuesReplace;

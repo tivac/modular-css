@@ -2,8 +2,8 @@ import { describe, it, beforeEach } from "node:test";
 
 import dedent from "dedent";
 
-import namer from "@modular-css/test-utils/namer.js";
-import Processor from "../processor.js";
+import { namer } from "@modular-css/test-utils/namer.js";
+import { Processor } from "../processor.js";
 
 describe("@modular-css/processor", () => {
     describe("exports", () => {

@@ -1,6 +1,6 @@
 import valueParser from "postcss-value-parser";
 
-const replacer = (thing, prop, values) => {
+export const valueReplacer = (thing, prop, values) => {
     const parseResult = valueParser(thing[prop]);
     
     let modified = false;
@@ -25,5 +25,3 @@ const replacer = (thing, prop, values) => {
         thing[prop] = parseResult.toString();
     }
 };
-
-export default replacer;

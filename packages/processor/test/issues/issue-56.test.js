@@ -2,10 +2,10 @@ import { describe, it } from "node:test";
 
 import dedent from "dedent";
 
-import namer from "@modular-css/test-utils/namer.js";
+import { namer } from "@modular-css/test-utils/namer.js";
 import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-import Processor from "../../processor.js";
+import { Processor } from "../../processor.js";
 
 describe("/issues", () => {
     describe("/56", () => {

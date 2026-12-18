@@ -2,10 +2,10 @@ import { describe, it, beforeEach } from "node:test";
 
 import dedent from "dedent";
 
-import namer from "@modular-css/test-utils/namer.js";
+import { namer } from "@modular-css/test-utils/namer.js";
 import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-import Processor from "../processor.js";
+import { Processor } from "../processor.js";
 
 const id = "./packages/processor/test/specimens/at-composes.css";
 

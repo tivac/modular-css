@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 
-import Processor from "../../processor.js";
+import { Processor } from "../../processor.js";
 
 describe("/issues", () => {
     describe("/66", () => {

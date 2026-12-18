@@ -2,9 +2,9 @@ import { describe, it, beforeEach } from "node:test";
 
 import { DepGraph } from "dependency-graph";
 
-import namer from "@modular-css/test-utils/namer.js";
-import relative from "@modular-css/test-utils/relative.js";
-import Processor from "../processor.js";
+import { namer } from "@modular-css/test-utils/namer.js";
+import { relative } from "@modular-css/test-utils/relative.js";
+import { Processor } from "../processor.js";
 
 describe("@modular-css/processor", () => {
     describe("getters", () => {
