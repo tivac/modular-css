@@ -58,13 +58,13 @@ export const mcssVitePlugin = (
     let viteServer;
     let viteConfig;
 
-    const watchFile = (file) => {
+    const watchFile = (context, file) => {
         const slashed = slash(file);
 
         if(viteServer) {
             viteServer.watcher.add(slashed);
         } else if(viteConfig.build.watch) {
-            this.addWatchFile(slashed);
+            context.addWatchFile(slashed);
         }
     };
 
@@ -122,11 +122,26 @@ export const mcssVitePlugin = (
             });
         },
 
+        watchChange(id, { event }) {
+            // The dev server handles invalidation in its own watcher.
+            if(viteServer || !processor.has(id)) {
+                return;
+            }
+
+            if(event === "delete") {
+                processor.remove(normalize(id));
+
+                return;
+            }
+
+            processor.invalidate(id);
+        },
+
         buildStart() {
             log("build start");
 
-            // Watch any files already in the procesor
-            Object.keys(processor.files).forEach((file) => watchFile(file));
+            // Watch any files already in the processor
+            Object.keys(processor.files).forEach((file) => watchFile(this, file));
         },
 
         async resolveId(source) {
@@ -243,7 +258,7 @@ export const mcssVitePlugin = (
             const deps = processor.fileDependencies(file);
 
             // Watch all dependencies of this file for changes
-            deps.forEach((dep) => watchFile(dep));
+            deps.forEach((dep) => watchFile(this, dep));
 
             // TODO: Gets CSS order right by forcing them to load their dependent CSS first.
             // Feels very brittle and overkill, but this is what we've got for now
