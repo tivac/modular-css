@@ -1,8 +1,6 @@
-"use strict";
+import resolveFrom from "resolve-from";
 
-const from = require("resolve-from");
-
-module.exports = (args) => {
+export const pathResolver = (args) => {
     const options = {
         __proto__ : null,
         
@@ -14,7 +12,7 @@ module.exports = (args) => {
         let result;
 
         options.paths.some((dir) =>
-            (result = from.silent(dir, file))
+            (result = resolveFrom.silent(dir, file))
         );
 
         return result;

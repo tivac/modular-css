@@ -2,6 +2,7 @@
   "name": "@modular-css/path-resolver",
   "version": "28.0.0",
   "description": "Custom file resolver supporting multiple paths for modular-css",
+  "type": "module",
   "main": "./paths.js",
   "repository": {
     "type": "git",

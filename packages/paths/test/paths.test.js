@@ -1,10 +1,11 @@
-const { describe, it } = require("node:test");
+import path from "node:path";
+import { describe, it } from "node:test";
 
-const dedent = require("dedent");
+import dedent from "dedent";
 
-const Processor = require("@modular-css/processor");
-const namer = require("@modular-css/test-utils/namer.js");
-const paths = require("../paths.js");
+import { Processor } from "@modular-css/processor";
+import { namer } from "@modular-css/test-utils/namer.js";
+import { pathResolver as paths } from "../paths.js";
 
 describe("@modular-css/path-resolver", () => {
     it("should return a falsey value if a file isn't found", (t) => {
@@ -26,7 +27,7 @@ describe("@modular-css/path-resolver", () => {
 
         t.assert.strictEqual(
             fn(".", "./one.css"),
-            require.resolve("./specimens/one/one.css"),
+            path.join(import.meta.dirname, "specimens/one/one.css"),
         );
     });
 
@@ -40,7 +41,7 @@ describe("@modular-css/path-resolver", () => {
 
         t.assert.strictEqual(
             fn(".", "./sub.css"),
-            require.resolve("./specimens/one/sub/sub.css"),
+            path.join(import.meta.dirname, "specimens/one/sub/sub.css"),
         );
     });
 
