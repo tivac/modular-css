@@ -115,6 +115,7 @@ describe("@modular-css/processor", () => {
 
                 processor.remove("./simple.css");
 
+                t.assert.strictEqual(processor.has("./simple.css"), false);
                 t.assert.snapshot(relative(processor.fileDependencies()));
             });
 
@@ -126,6 +127,7 @@ describe("@modular-css/processor", () => {
 
                 processor.remove(specimen("simple.css"));
 
+                t.assert.strictEqual(processor.has(specimen("simple.css")), false);
                 t.assert.snapshot(relative(processor.fileDependencies()));
             });
 
@@ -139,6 +141,9 @@ describe("@modular-css/processor", () => {
                     "./b.css",
                 ]);
 
+                t.assert.strictEqual(processor.has("./a.css"), false);
+                t.assert.strictEqual(processor.has("./b.css"), false);
+                t.assert.strictEqual(processor.has("./c.css"), true);
                 t.assert.snapshot(relative(processor.fileDependencies()));
             });
 

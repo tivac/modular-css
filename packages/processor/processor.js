@@ -188,7 +188,7 @@ export class Processor {
 
             this._graph.removeNode(key);
 
-            delete this._files[file];
+            delete this._files[normalized];
 
             this._log("remove()", normalized);
         });
