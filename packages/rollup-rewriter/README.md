@@ -47,14 +47,14 @@ This plugin does not yet do everything for you instantly and perfectly. Maybe so
 
 ```js
 import { rollup } from "rollup";
-import { modularCss as css } from "@modular-css/rollup";
-import { rewrite } from "@modular-css/rollup-rewriter";
+import { mcssRollupPlugin } from "@modular-css/rollup";
+import { mcssRollupRewriterPlugin } from "@modular-css/rollup-rewriter";
 
 const bundle = await rollup({
     input   : "./index.js",
     plugins : [
-        css(),
-        rewrite({
+        mcssRollupPlugin(),
+        mcssRollupRewriterPlugin({
             loadfn : "...",
         }),
     ],
@@ -64,8 +64,8 @@ const bundle = await rollup({
 ### Config file
 
 ```js
-import { modularCss as css } from "@modular-css/rollup";
-import { rewrite } from "@modular-css/rollup-rewriter";
+import { mcssRollupPlugin } from "@modular-css/rollup";
+import { mcssRollupRewriterPlugin } from "@modular-css/rollup-rewriter";
 
 export default {
     input   : "./index.js",
@@ -74,8 +74,8 @@ export default {
         format  : "umd"
     },
     plugins : [
-        css(),
-        rewrite({
+        mcssRollupPlugin(),
+        mcssRollupRewriterPlugin({
             loadfn : "...",
         }),
     ],

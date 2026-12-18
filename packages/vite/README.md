@@ -16,11 +16,11 @@ Vite support for [`modular-css`](https://github.com/tivac/modular-css).
 
 ```javascript
 // vite.config.js
-import { modularCss as mcss } from "@modular-css/vite";
+import { mcssVitePlugin } from "@modular-css/vite";
 
 export default {
     plugins : [
-        mcss()
+        mcssVitePlugin()
     ]
 };
 ```

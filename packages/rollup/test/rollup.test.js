@@ -18,7 +18,7 @@ import { stringSerializer, rollupSerializer } from "@modular-css/test-utils/snap
 
 import { Processor } from "@modular-css/processor";
 
-import { modularCss as plugin } from "../rollup.js";
+import { mcssRollupPlugin } from "../rollup.js";
 
 const read = reader(import.meta.dirname);
 const prefix = withPrefix(import.meta.dirname);
@@ -35,7 +35,7 @@ const map = false;
 
 // eslint-disable-next-line max-statements -- I got a lotta tests c'mon
 describe("@modular-css/rollup", () => {
-    const createPlugin = (opts = {}) => plugin({
+    const createPlugin = (opts = {}) => mcssRollupPlugin({
         namer,
         map,
         ...opts,
@@ -44,7 +44,7 @@ describe("@modular-css/rollup", () => {
     shell.rm("-rf", prefix("./output/*"));
 
     it("should be a function", (t) =>
-        t.assert.strictEqual(typeof plugin, "function")
+        t.assert.strictEqual(typeof mcssRollupPlugin, "function")
     );
 
     it("should generate exports", async (t) => {

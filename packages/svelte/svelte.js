@@ -26,7 +26,7 @@ const CONFIG_DEFAULTS = {
 
 const PARSING_ORDER = [ extractStyle, extractLink, extractImport ];
 
-export const modularCss = (opts = {}) => {
+export const mcssSveltePlugin = (opts = {}) => {
     const options = {
         __proto__ : null,
         ...CONFIG_DEFAULTS,

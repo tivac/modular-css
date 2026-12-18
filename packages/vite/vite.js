@@ -28,7 +28,7 @@ const virtualize = (file) => `${file}?${CSS_QUERY}`;
 const devirtualize = (file) => `${file.split("?")[0]}`;
 const isVirtual = (file) => file.endsWith(`?${CSS_QUERY}`);
 
-export const modularCss = (
+export const mcssVitePlugin = (
     /* istanbul ignore next: too painful to test */
     pluginOptions = {}
 ) => {

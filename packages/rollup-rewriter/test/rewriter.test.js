@@ -10,9 +10,9 @@ import { logSpy, logSpyCalls } from "@modular-css/test-utils/logs.js";
 import { rollupBundle } from "@modular-css/test-utils/rollup.js";
 import { rollupSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-import { modularCss as css } from "@modular-css/rollup";
+import { mcssRollupPlugin } from "@modular-css/rollup";
 
-import { rewrite as rewriter } from "../rewriter.js";
+import { mcssRollupRewriterPlugin } from "../rewriter.js";
 
 const prefix = withPrefix(import.meta.dirname);
 
@@ -25,7 +25,7 @@ describe("@modular-css/rollup-rewriter", () => {
     shell.rm("-rf", prefix("./output/*"));
 
     it("should require a loadfn", async (t) => {
-        await t.assert.rejects(async () => rewriter({}));
+        await t.assert.rejects(async () => mcssRollupRewriterPlugin({}));
     });
 
     it("should error on unsupported formats (cjs)", async (t) => {
@@ -35,11 +35,11 @@ describe("@modular-css/rollup-rewriter", () => {
                 prefix("./specimens/dynamic-imports/b.js"),
             ],
             plugins : [
-                css({
+                mcssRollupPlugin({
                     namer,
                     map,
                 }),
-                rewriter({
+                mcssRollupRewriterPlugin({
                     loadfn : "lazyload",
                 }),
             ],
@@ -67,11 +67,11 @@ describe("@modular-css/rollup-rewriter", () => {
                     prefix("./specimens/dynamic-imports/b.js"),
                 ],
                 plugins : [
-                    css({
+                    mcssRollupPlugin({
                         namer,
                         map,
                     }),
-                    rewriter({
+                    mcssRollupRewriterPlugin({
                         loadfn : "lazyload",
                     }),
                 ],
@@ -99,11 +99,11 @@ describe("@modular-css/rollup-rewriter", () => {
                     prefix("./specimens/dynamic-imports/b.js"),
                 ],
                 plugins : [
-                    css({
+                    mcssRollupPlugin({
                         namer,
                         map,
                     }),
-                    rewriter({
+                    mcssRollupRewriterPlugin({
                         loader : `import lazyload from "./css.js";`,
                         loadfn : "lazyload",
                     }),
@@ -132,11 +132,11 @@ describe("@modular-css/rollup-rewriter", () => {
                     prefix("./specimens/dynamic-imports/b.js"),
                 ],
                 plugins : [
-                    css({
+                    mcssRollupPlugin({
                         namer,
                         map,
                     }),
-                    rewriter({
+                    mcssRollupRewriterPlugin({
                         loader : ({ chunks }) => `import chunkCountIs${Object.keys(chunks).length} from "./css.js";`,
                         loadfn : "lazyload",
                     }),
@@ -165,11 +165,11 @@ describe("@modular-css/rollup-rewriter", () => {
                     prefix("./specimens/no-asset-imports/b.js"),
                 ],
                 plugins : [
-                    css({
+                    mcssRollupPlugin({
                         namer,
                         map,
                     }),
-                    rewriter({
+                    mcssRollupRewriterPlugin({
                         loadfn : "lazyload",
                     }),
                 ],
@@ -195,11 +195,11 @@ describe("@modular-css/rollup-rewriter", () => {
                 input    : prefix("./specimens/external-import/a.js"),
                 external : [ "external" ],
                 plugins  : [
-                    css({
+                    mcssRollupPlugin({
                         namer,
                         map,
                     }),
-                    rewriter({
+                    mcssRollupRewriterPlugin({
                         loadfn : "lazyload",
                     }),
                 ],
@@ -227,11 +227,11 @@ describe("@modular-css/rollup-rewriter", () => {
                     prefix("./specimens/dynamic-shared-imports/entry2.js"),
                 ],
                 plugins : [
-                    css({
+                    mcssRollupPlugin({
                         namer,
                         map,
                     }),
-                    rewriter({
+                    mcssRollupRewriterPlugin({
                         loadfn : "lazyload",
                     }),
                 ],
@@ -262,11 +262,11 @@ describe("@modular-css/rollup-rewriter", () => {
                 prefix("./specimens/dynamic-imports/b.js"),
             ],
             plugins : [
-                css({
+                mcssRollupPlugin({
                     namer,
                     map,
                 }),
-                rewriter({
+                mcssRollupRewriterPlugin({
                     loadfn  : "lazyload",
                     verbose : true,
                 }),

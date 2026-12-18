@@ -27,13 +27,13 @@ const processor = new Processor({
 
 ```js
 import { rollup } from "rollup";
-import { modularCss as css } from "@modular-css/rollup";
+import { mcssRollupPlugin } from "@modular-css/rollup";
 import { shortnames } from "@modular-css/shortnames";
 
 rollup({
     entry   : "./index.js",
     plugins : [
-        css({
+        mcssRollupPlugin({
             css   : "./gen/index.css",
             namer : shortnames()
         })

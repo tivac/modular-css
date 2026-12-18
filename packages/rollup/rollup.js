@@ -34,7 +34,7 @@ const DEFAULTS = {
     include : /\.css$/i,
 };
 
-export const modularCss = (
+export const mcssRollupPlugin = (
     /* istanbul ignore next: too painful to test */
     opts = {}
 ) => {

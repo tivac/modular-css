@@ -1,6 +1,6 @@
 import { resolve } from "path";
 
-import { modularCss as mcss } from "@modular-css/vite";
+import { mcssVitePlugin } from "@modular-css/vite";
 
 /** @type {import('vite').UserConfig} */
 export default {
@@ -9,7 +9,7 @@ export default {
     clearScreen : false,
 
     plugins : [
-        mcss({
+        mcssVitePlugin({
             namer : (file, selector) => `mc_${selector}`,
             dev   : {
                 coverage : true,

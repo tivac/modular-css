@@ -1,4 +1,4 @@
-import { modularCss as preprocessor } from "@modular-css/svelte";
+import { mcssSveltePlugin } from "@modular-css/svelte";
 import { aliasResolver as aliases } from "@modular-css/path-aliases";
 import { shortnames as namer } from "@modular-css/shortnames";
 import postcssNested from "postcss-nested";
@@ -7,7 +7,7 @@ const isProd = process.env.NODE_ENV === "production";
 
 // Set up the svelte preprocessor and get a reference to the
 // mcss processor so we can pass it into the vite plugin
-const { preprocess, processor } = preprocessor({
+const { preprocess, processor } = mcssSveltePlugin({
     // Default is .css but we need .mcss because of vite
     include : /\.mcss$/i,
     

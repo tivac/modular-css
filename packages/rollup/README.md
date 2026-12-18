@@ -31,12 +31,12 @@ Due to API changes, certain major versions of this plugin will require a specifi
 
 ```js
 import { rollup } from "rollup";
-import { modularCss as css } from "@modular-css/rollup";
+import { mcssRollupPlugin } from "@modular-css/rollup";
 
 const bundle = await rollup({
     input   : "./index.js",
     plugins : [
-        css()
+        mcssRollupPlugin()
     ]
 });
 ```
@@ -44,7 +44,7 @@ const bundle = await rollup({
 ### Config file
 
 ```js
-import { modularCss as css } from "@modular-css/rollup";
+import { mcssRollupPlugin } from "@modular-css/rollup";
 
 export default {
     input   : "./index.js",
@@ -53,7 +53,7 @@ export default {
         format  : "umd"
     },
     plugins : [
-        css()
+        mcssRollupPlugin()
     ]
 };
 ```

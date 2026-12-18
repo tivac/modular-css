@@ -8,7 +8,7 @@ import { namer } from "@modular-css/test-utils/namer.js";
 import { withPrefix } from "@modular-css/test-utils/prefix.js";
 import { rollupBundle } from "@modular-css/test-utils/rollup.js";
 
-import { modularCss as plugin } from "../rollup.js";
+import { mcssRollupPlugin } from "../rollup.js";
 
 const prefix = withPrefix(import.meta.dirname);
 
@@ -26,7 +26,7 @@ const sourcemap = false;
 const json = true;
 
 describe("/rollup.js code splitting", () => {
-    const createPlugin = (opts = {}) => plugin({
+    const createPlugin = (opts = {}) => mcssRollupPlugin({
         namer,
         map,
         ...opts,

@@ -27,7 +27,7 @@ const DEFAULTS = {
     verbose : false,
 };
 
-export const rewrite = (opts = {}) => {
+export const mcssRollupRewriterPlugin = (opts = {}) => {
     const options = {
         __proto__ : null,
         ...DEFAULTS,

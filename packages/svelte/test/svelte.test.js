@@ -12,7 +12,7 @@ import { namer } from "@modular-css/test-utils/namer.js";
 import { logSpy, logSpyCalls } from "@modular-css/test-utils/logs.js";
 import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-import { modularCss as plugin } from "../svelte.js";
+import { mcssSveltePlugin } from "../svelte.js";
 
 const prefix = (file) => path.join(import.meta.dirname, file);
 
@@ -30,7 +30,7 @@ describe("@modular-css/svelte", () => {
     ].forEach(async ([ type, file ]) => {
         it(`should extract CSS - ${type}`, async (t) => {
             const filename = prefix(`./specimens/${file}`);
-            const { processor, preprocess } = plugin({
+            const { processor, preprocess } = mcssSveltePlugin({
                 namer,
                 values : true,
             });
@@ -54,7 +54,7 @@ describe("@modular-css/svelte", () => {
 
     it("should replace unquoted class attributes correctly", async (t) => {
         const filename = prefix("./specimens/unquoted.svelte");
-        const { processor, preprocess } = plugin({
+        const { processor, preprocess } = mcssSveltePlugin({
             namer,
             values : true,
         });
@@ -76,7 +76,7 @@ describe("@modular-css/svelte", () => {
 
     it("should ignore <style> tags without the text/m-css attribute", async (t) => {
         const filename = prefix("./specimens/style-no-attribute.svelte");
-        const { processor, preprocess } = plugin({
+        const { processor, preprocess } = mcssSveltePlugin({
             namer,
         });
 
@@ -102,7 +102,7 @@ describe("@modular-css/svelte", () => {
     ].forEach((type) => {
         it(`should expose CSS errors in a useful way (<${type}>)`, async (t) => {
             const filename = prefix(`./specimens/error-${type}.svelte`);
-            const { preprocess } = plugin({
+            const { preprocess } = mcssSveltePlugin({
                 namer,
             });
     
@@ -123,7 +123,7 @@ describe("@modular-css/svelte", () => {
         const spy = logSpy("warn");
 
         const filename = prefix("./specimens/error-link-non-css.svelte");
-        const { preprocess } = plugin({
+        const { preprocess } = mcssSveltePlugin({
             namer,
         });
 
@@ -144,7 +144,7 @@ describe("@modular-css/svelte", () => {
 
     it("should ignore <links> that reference a URL", async (t) => {
         const filename = prefix("./specimens/url.svelte");
-        const { preprocess, processor } = plugin({
+        const { preprocess, processor } = mcssSveltePlugin({
             namer,
         });
 
@@ -172,7 +172,7 @@ describe("@modular-css/svelte", () => {
         );
 
         const filename = prefix("./specimens/url.svelte");
-        const { preprocess } = plugin({
+        const { preprocess } = mcssSveltePlugin({
             processor,
         });
 
@@ -192,7 +192,7 @@ describe("@modular-css/svelte", () => {
     });
 
     it("should ignore files without <style> blocks", async (t) => {
-        const { processor, preprocess } = plugin();
+        const { processor, preprocess } = mcssSveltePlugin();
 
         const processed = await preprocessSvelte(
             dedent(`
@@ -226,7 +226,7 @@ describe("@modular-css/svelte", () => {
             const spy = logSpy("warn");
     
             // Set up strict plugin
-            const { preprocess : strict } = plugin({
+            const { preprocess : strict } = mcssSveltePlugin({
                 namer,
                 strict : true,
             });
@@ -244,7 +244,7 @@ describe("@modular-css/svelte", () => {
             }
     
             // Now the loose plugin
-            const { preprocess : loose } = plugin({
+            const { preprocess : loose } = mcssSveltePlugin({
                 namer,
             });
     
@@ -274,7 +274,7 @@ describe("@modular-css/svelte", () => {
 
             const filename = prefix(`./specimens/${specimen}`);
 
-            const { processor, preprocess } = plugin({
+            const { processor, preprocess } = mcssSveltePlugin({
                 namer,
                 verbose : true,
                 values  : true,
@@ -299,7 +299,7 @@ describe("@modular-css/svelte", () => {
 
         const spy = logSpy("warn");
 
-        const { processor, preprocess } = plugin({
+        const { processor, preprocess } = mcssSveltePlugin({
             namer,
         });
 
@@ -324,7 +324,7 @@ describe("@modular-css/svelte", () => {
     it("should no-op if all <link>s reference a URL", async (t) => {
         const filename = prefix("./specimens/multiple-url.svelte");
 
-        const { preprocess } = plugin({
+        const { preprocess } = mcssSveltePlugin({
             namer,
         });
 
@@ -360,7 +360,7 @@ describe("@modular-css/svelte", () => {
             `));
 
             const filename = prefix("./output/source.svelte");
-            const { processor, preprocess } = plugin({
+            const { processor, preprocess } = mcssSveltePlugin({
                 namer,
             });
 
@@ -409,7 +409,7 @@ describe("@modular-css/svelte", () => {
         `));
 
         const filename = prefix("./output/source.svelte");
-        const { processor, preprocess } = plugin({
+        const { processor, preprocess } = mcssSveltePlugin({
             namer,
         });
 
@@ -449,7 +449,7 @@ describe("@modular-css/svelte", () => {
     });
 
     it("should wait for files to finish", async (t) => {
-        const { preprocess } = plugin({
+        const { preprocess } = mcssSveltePlugin({
             namer,
         });
 
@@ -480,7 +480,7 @@ describe("@modular-css/svelte", () => {
         });
 
         const filename = prefix("./specimens/link-resolving.svelte");
-        const { preprocess } = plugin({
+        const { preprocess } = mcssSveltePlugin({
             processor,
         });
 
@@ -503,7 +503,7 @@ describe("@modular-css/svelte", () => {
         const spy = logSpy("warn");
 
         const filename = prefix("./specimens/link-component.svelte");
-        const { preprocess } = plugin({
+        const { preprocess } = mcssSveltePlugin({
             namer,
         });
 
@@ -520,7 +520,7 @@ describe("@modular-css/svelte", () => {
 
     it("should ignore imports that don't match the filter", async (t) => {
         const filename = prefix("./specimens/script-unmatched.svelte");
-        const { processor, preprocess } = plugin({
+        const { processor, preprocess } = mcssSveltePlugin({
             namer,
         });
 
@@ -541,7 +541,7 @@ describe("@modular-css/svelte", () => {
 
     it("should find imports in any <script> tag", async (t) => {
         const filename = prefix("./specimens/script-multiple.svelte");
-        const { processor, preprocess } = plugin({
+        const { processor, preprocess } = mcssSveltePlugin({
             namer,
         });
 

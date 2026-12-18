@@ -78,11 +78,11 @@ You can use the svelte preprocessor in almost every environment where you're usi
 ```javascript
 import fs from "node:fs";
 import { preprocess as preprocessSvelte } from "svelte/compiler";
-import { modularCss as preprocessor } from "@modular-css/svelte";
+import { mcssSveltePlugin } from "@modular-css/svelte";
 
 const filename = "./Component.svelte";
 
-const { processor, preprocess } = preprocessor({
+const { processor, preprocess } = mcssSveltePlugin({
     // Processor options
     // ...
 });
@@ -102,10 +102,10 @@ fs.writeFileSync("./dist/bundle.css", result.css);
 ```javascript
 // rollup.config.js
 import svelte from "rollup-plugin-svelte";
-import { modularCss as css } from "@modular-css/rollup";
-import { modularCss as preprocessor } from "@modular-css/svelte";
+import { mcssRollupPlugin } from "@modular-css/rollup";
+import { mcssSveltePlugin } from "@modular-css/svelte";
 
-const { preprocess, processor } = preprocessor({
+const { preprocess, processor } = mcssSveltePlugin({
     // Processor options
     // ...
 });
@@ -123,7 +123,7 @@ export default {
             preprocess,
         }),
         
-        css({
+        mcssRollupPlugin({
             processor,
         }),
     ]
@@ -135,12 +135,12 @@ export default {
 ```javascript
 // vite.config.js
 import { defineConfig } from "vite";
-import { modularCss as preprocessor } from "@modular-css/svelte";
-import { modularCss as mcssVite } from "@modular-css/vite";
+import { mcssSveltePlugin } from "@modular-css/svelte";
+import { mcssVitePlugin } from "@modular-css/vite";
 
 // Set up the svelte preprocessor and get a reference to the
 // mcss processor so we can pass it into the vite plugin
-const { preprocess, processor } = preprocessor({
+const { preprocess, processor } = mcssSveltePlugin({
     // Default is .css but we need .mcss because of vite
     include : /\.mcss$/i,
 
@@ -150,7 +150,7 @@ const { preprocess, processor } = preprocessor({
 
 export default defineConfig({
     plugins : [
-        mcssVite({
+        mcssVitePlugin({
             processor,
         }),
     ],
