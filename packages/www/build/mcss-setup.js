@@ -1,6 +1,6 @@
-import preprocessor from "@modular-css/svelte";
-import aliases from "@modular-css/path-aliases";
-import namer from "@modular-css/shortnames";
+import { modularCss as preprocessor } from "@modular-css/svelte";
+import { aliasResolver as aliases } from "@modular-css/path-aliases";
+import { shortnames as namer } from "@modular-css/shortnames";
 import postcssNested from "postcss-nested";
 
 const isProd = process.env.NODE_ENV === "production";

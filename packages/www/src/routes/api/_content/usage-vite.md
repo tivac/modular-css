@@ -14,7 +14,7 @@
 
 ```javascript
 // vite.config.js
-import mcss from "@modular-css/vite";
+import { modularCss as mcss } from "@modular-css/vite";
 
 export default {
     plugins : [

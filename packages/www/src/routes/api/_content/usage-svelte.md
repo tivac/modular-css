@@ -76,14 +76,18 @@ You can use the svelte preprocessor in almost every environment where you're usi
 ##### via `svelte.preprocess()`
 
 ```javascript
+import fs from "node:fs";
+import { preprocess as preprocessSvelte } from "svelte/compiler";
+import { modularCss as preprocessor } from "@modular-css/svelte";
+
 const filename = "./Component.svelte";
 
-const { processor, preprocess } = require("@modular-css/svelte")({
+const { processor, preprocess } = preprocessor({
     // Processor options
     // ...
 });
 
-const processed = await svelte.preprocess(
+const processed = await preprocessSvelte(
     fs.readFileSync(filename, "utf8"),
     { ...preprocess, filename },
 );
@@ -97,12 +101,16 @@ fs.writeFileSync("./dist/bundle.css", result.css);
 
 ```javascript
 // rollup.config.js
-const { preprocess, processor } = require("@modular-css/svelte")({
+import svelte from "rollup-plugin-svelte";
+import { modularCss as css } from "@modular-css/rollup";
+import { modularCss as preprocessor } from "@modular-css/svelte";
+
+const { preprocess, processor } = preprocessor({
     // Processor options
     // ...
 });
 
-module.exports = {
+export default {
     input   : "./Component.svelte",
     
     output  : {
@@ -111,11 +119,11 @@ module.exports = {
     },
 
     plugins : [
-        require("rollup-plugin-svelte")({
+        svelte({
             preprocess,
         }),
         
-        require("@modular-css/rollup")({
+        css({
             processor,
         }),
     ]
@@ -127,8 +135,8 @@ module.exports = {
 ```javascript
 // vite.config.js
 import { defineConfig } from "vite";
-import preprocessor from "@modular-css/svelte";
-import mcssVite from "@modular-css/vite";
+import { modularCss as preprocessor } from "@modular-css/svelte";
+import { modularCss as mcssVite } from "@modular-css/vite";
 
 // Set up the svelte preprocessor and get a reference to the
 // mcss processor so we can pass it into the vite plugin

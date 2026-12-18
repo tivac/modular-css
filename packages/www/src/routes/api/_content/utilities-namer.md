@@ -13,9 +13,11 @@ Tiny classnames for [`modular-css`](https://github.com/tivac/modular-css) produc
 ##### JS API
 
 ```js
-const Processor = require("@modular-css/processor");
+import { Processor } from "@modular-css/processor";
+import { shortnames } from "@modular-css/shortnames";
+
 const processor = new Processor({
-    namer : require("@modular-css/shortnames")()
+    namer : shortnames()
 });
     
 // ...
@@ -24,12 +26,16 @@ const processor = new Processor({
 ##### Rollup
 
 ```js
+import { rollup } from "rollup";
+import { modularCss as css } from "@modular-css/rollup";
+import { shortnames } from "@modular-css/shortnames";
+
 rollup({
     entry   : "./index.js",
     plugins : [
-        require("@modular-css/rollup")({
+        css({
             css   : "./gen/index.css",
-            namer : require("@modular-css/shortnames")()
+            namer : shortnames()
         })
     ]
 });

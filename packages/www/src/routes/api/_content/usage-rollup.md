@@ -13,10 +13,13 @@
 ##### API
 
 ```javascript
+import { rollup } from "rollup";
+import { modularCss as css } from "@modular-css/rollup";
+
 const bundle = await rollup({
     input   : "./index.js",
     plugins : [
-        require("@modular-css/rollup")()
+        css()
     ]
 });
 ```
@@ -24,7 +27,7 @@ const bundle = await rollup({
 ##### `rollup.config.js`
 
 ```javascript
-import css from "@modular-css/rollup";
+import { modularCss as css } from "@modular-css/rollup";
 
 export default {
     input   : "./index.js",

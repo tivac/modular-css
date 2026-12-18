@@ -1,5 +1,5 @@
 import { writable, derived } from "svelte/store";
-import Processor from "@modular-css/processor";
+import { Processor } from "@modular-css/processor";
 import nested from "postcss-nested";
 
 const map = new Map();

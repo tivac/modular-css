@@ -9,7 +9,8 @@ Or, you know, their CSS. One of those for sure.
 Instantiate a new `Processor` instance, call `.file(<path>)` or `.string(<name>, <contents>)` methods, and then use the returned Promise to get access to the results/output.
 
 ```javascript
-const Processor = require("modular-css");
+import { Processor } from "@modular-css/processor";
+
 const processor = new Processor({
         // See "API Options" for valid options to pass to the Processor constructor
     });
@@ -112,7 +113,7 @@ Specify a function that takes `filename` and `selector` as arguments to produce 
 **Default**: Function that returns `"mc" + unique-slug(<file>) + "_" + selector`
 
 ```javascript
-import shortnames from "@modular-css/shortnames";
+import { shortnames } from "@modular-css/shortnames";
 
 new Processor({
     namer : function(file, selector) {
@@ -140,10 +141,12 @@ Resolver functions should either return an absolute path or a falsey value. They
 **Default**: See [resolve.js](https://github.com/tivac/modular-css/blob/main/packages/processor/lib/resolve.js) for the default implementation.
 
 ```javascript
+import { pathResolver } from "@modular-css/path-resolver";
+
 new Processor({
     resolvers : [
         (src, file, resolve) => ...,
-        require("@modular-css/path-resolver")(
+        pathResolver(
             "./some/other/path"
         ),
     ],

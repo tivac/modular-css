@@ -9,7 +9,7 @@ A JS API for using glob patterns with [`modular-css`](https://github.com/tivac/m
 #### Usage
 
 ```javascript
-const glob = require("@modular-css/glob");
+import { glob } from "@modular-css/glob";
 
     // returns a filled-out Processor instance you can use
 const processor = await glob({

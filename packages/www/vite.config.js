@@ -2,7 +2,7 @@ import path from "path";
 
 import staticAdapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
-import mcss from "@modular-css/vite";
+import { modularCss as mcss } from "@modular-css/vite";
 
 import viteMd from "./build/vite-md.js";
 import viteBuildMcss from "./build/vite-build-mcss.js";

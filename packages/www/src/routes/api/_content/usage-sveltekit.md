@@ -15,7 +15,7 @@
 ```javascript
 // svelte.config.js
 import adapter from '@sveltejs/adapter-auto';
-import mcss from "@modular-css/vite";
+import { modularCss as mcss } from "@modular-css/vite";
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
