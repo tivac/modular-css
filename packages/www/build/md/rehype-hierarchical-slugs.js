@@ -5,11 +5,10 @@ import { headingRank } from "hast-util-heading-rank";
 import { toString } from "hast-util-to-string";
 import { visit } from "unist-util-visit";
 
-const slugger = new GithubSlugger();
-
 export default function rehypeHierarchicalSlug() {
     return (tree) => {
-        const slugs = [];
+        const slugger = new GithubSlugger();
+        const parents = [];
 
         visit(tree, "element", (node) => {
             if(!heading(node) || !node.properties || hasProperty(node, "id")) {
@@ -17,21 +16,22 @@ export default function rehypeHierarchicalSlug() {
             }
 
             const rank = headingRank(node);
-            const slug = slugger.slug(toString(node));
-            
-            let last = slugs[slugs.length - 1];
 
-            while(last && last.rank >= rank) {
-                slugs.pop();
-
-                last = slugs[slugs.length - 1];
-            }
-            
-            if(rank > 1) {
-                slugs.push({ rank, slug });
+            while(parents.at(-1)?.rank >= rank) {
+                parents.pop();
             }
 
-            node.properties.id = slugs.map(({ slug : s }) => s).join("-");
+            // The page title isn't part of section URLs.
+            if(rank === 1) {
+                return;
+            }
+
+            const parent = parents.at(-1);
+            const title = toString(node);
+            const id = slugger.slug(parent ? `${parent.id}-${title}` : title);
+
+            node.properties.id = id;
+            parents.push({ rank, id });
         });
     };
 }
