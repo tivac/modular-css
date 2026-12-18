@@ -1,6 +1,5 @@
-"use strict";
+import letters from "alphabet";
 
-const letters = require("alphabet");
 const everything = [ ...letters, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
 
 function value(source, count) {
@@ -16,7 +15,7 @@ function value(source, count) {
     return out;
 }
 
-module.exports = () => {
+export const shortnames = () => {
     const meta  = new Map();
     const cache = new Map();
     

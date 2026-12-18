@@ -1,8 +1,8 @@
-const { describe, it, beforeEach } = require("node:test");
+import { describe, it, beforeEach } from "node:test";
 
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const namer = require("../namer");
+import { shortnames as namer } from "../namer.js";
 
 describe("@modular-css/shortnames", () => {
     let fn;

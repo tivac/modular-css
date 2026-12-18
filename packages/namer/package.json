@@ -2,6 +2,7 @@
   "name": "@modular-css/shortnames",
   "version": "28.0.1",
   "description": "Helper function to make tiny classnames for modular-css",
+  "type": "module",
   "main": "namer.js",
   "repository": {
     "type": "git",
