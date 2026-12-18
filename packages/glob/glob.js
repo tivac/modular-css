@@ -1,9 +1,7 @@
-"use strict";
+import globule from "globule";
+import { Processor } from "@modular-css/processor";
 
-const globule = require("globule");
-const Processor = require("@modular-css/processor");
-
-module.exports = async (
+export const glob = async (
     /* istanbul ignore next: can't test this */
     opts = {}
 ) => {

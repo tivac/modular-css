@@ -2,6 +2,7 @@
   "name": "@modular-css/glob",
   "version": "29.0.10",
   "description": "Glob support for modular-css",
+  "type": "module",
   "main": "./glob.js",
   "repository": {
     "type": "git",

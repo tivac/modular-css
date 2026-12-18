@@ -14,7 +14,7 @@ A JS API for using glob patterns with [`modular-css`](https://github.com/tivac/m
 ## Usage
 
 ```js
-var glob = require("@modular-css/glob");
+import { glob } from "@modular-css/glob";
 
 glob({
     search : [

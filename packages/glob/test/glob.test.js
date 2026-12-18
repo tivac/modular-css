@@ -1,9 +1,9 @@
-const { describe, it } = require("node:test");
+import { describe, it } from "node:test";
 
-const namer = require("@modular-css/test-utils/namer.js");
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import { namer } from "@modular-css/test-utils/namer.js";
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const glob = require("../glob.js");
+import { glob } from "../glob.js";
 
 describe("@modular-css/glob", () => {
     it("should be a function", (t) => {
