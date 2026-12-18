@@ -27,12 +27,12 @@
     "postcss"
   ],
   "dependencies": {
-    "dedent": "^1.7.0",
+    "dedent": "^1.7.2",
     "dependency-graph": "^1.0.0",
-    "escape-string-regexp": "^4.0.0",
-    "magic-string": "^0.30.0"
+    "escape-string-regexp": "^5.0.0",
+    "magic-string": "^1.5.1"
   },
   "peerDependencies": {
-    "rollup": "^2 || ^3 || ^4"
+    "rollup": "^2 || ^3 || ^4 || ^5"
   }
 }

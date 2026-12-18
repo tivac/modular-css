@@ -58,7 +58,8 @@ exports[`@modular-css/rollup > Exports option > should warn & ignore invalid ide
   "id": "packages/rollup/test/specimens/invalid-name.css",
   "hook": "transform",
   "code": "PLUGIN_WARNING",
-  "plugin": "@modular-css/rollup"
+  "plugin": "@modular-css/rollup",
+  "originalMessage": "\\"fooga-wooga\\" is not a valid JS identifier"
 }
 `;
 
@@ -88,7 +89,8 @@ exports[`@modular-css/rollup > Exports option > should warn & rewrite invalid id
   "id": "packages/rollup/test/specimens/invalid-name.css",
   "hook": "transform",
   "code": "PLUGIN_WARNING",
-  "plugin": "@modular-css/rollup"
+  "plugin": "@modular-css/rollup",
+  "originalMessage": "\\"fooga-wooga\\" is not a valid JS identifier, exported as \\"foogaWooga\\""
 }
 `;
 
@@ -756,8 +758,17 @@ exports[`@modular-css/rollup > source maps > shouldn't disable sourcemap generat
   "sourcesContent": [
     "import css from \\"./simple.css\\";\\n\\nconsole.log(css);\\n"
   ],
-  "names": [],
-  "mappings": ";;;;;;;;;;AAEA,OAAO,CAAC,GAAG,CAAC,GAAG,CAAC"
+  "names": [
+    "module",
+    "css"
+  ],
+  "mappings": ";;;;;;;;;;AAEA,OAAO,CAAC,GAAG,CAAC,GAAG,CAAC",
+  "ranges": [
+    "EDKAAA,GC,FR"
+  ],
+  "scopes": [
+    "BCAAA,DC,CDA"
+  ]
 }
 `;
 

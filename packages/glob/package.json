@@ -26,6 +26,6 @@
   ],
   "dependencies": {
     "@modular-css/processor": "^29.3.3",
-    "globule": "^1.1.0"
+    "globule": "^1.3.4"
   }
 }

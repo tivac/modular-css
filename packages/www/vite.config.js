@@ -1,7 +1,7 @@
 import staticAdapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { mcssVitePlugin } from "@modular-css/vite";
-import nodePolyfills from "rollup-plugin-polyfill-node";
+import nodePolyfills from "@rolldown/plugin-node-polyfills";
 
 import viteMd from "./build/vite-md.js";
 import { preprocess, processor } from "./build/mcss-setup.js";
@@ -31,7 +31,7 @@ import { preprocess, processor } from "./build/mcss-setup.js";
 
     // The REPL runs the processor in the browser.
     {
-      ...nodePolyfills({ include: /\.js$/ }),
+      ...nodePolyfills(),
       enforce: "pre",
       apply: "build",
       applyToEnvironment: (env) => env.name === "client",
@@ -49,7 +49,7 @@ import { preprocess, processor } from "./build/mcss-setup.js";
   optimizeDeps: {
     include: ["@modular-css/processor"],
     rolldownOptions: {
-      plugins: [nodePolyfills({ include: null })],
+      plugins: [nodePolyfills()],
     },
   },
 };

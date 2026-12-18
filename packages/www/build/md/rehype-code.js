@@ -1,5 +1,5 @@
 import { u } from "unist-builder";
-import { h as h2 } from "hastscript";
+import { h } from "hastscript";
 import lz from "lz-string";
 
 import codemirror from "codemirror/addon/runmode/runmode.node.js";
@@ -24,7 +24,7 @@ const MODE_MAP = new Map([
 ]);
 
 // Syntax highlight code blocks w/ codemirror and our custom mcss syntax
-export default (h, node) => {
+export default (_state, node) => {
     const value = node.value ? `${node.value}\n` : "";
 
     const { lang } = node;
@@ -38,18 +38,18 @@ export default (h, node) => {
 
     codemirror.runMode(value, type, (token, style) => {
         if(style) {
-            tags.push(h2("span", { class : `cm-${style}` }, [ token ]));
+            tags.push(h("span", { class : `cm-${style}` }, [ token ]));
         } else {
             tags.push(u("text", token));
         }
     });
 
-    const contents = h2("code", [
-        h2("div", { class : "CodeMirror cm-s-nord CodeMirror-wraphtml" }, tags),
+    const contents = h("code", [
+        h("div", { class : "CodeMirror cm-s-nord CodeMirror-wraphtml" }, tags),
     ]);
 
     if(lang !== "css") {
-        return h(node, "pre", { className : [ "code" ] }, [
+        return h("pre", { className : [ "code" ] }, [
             contents,
         ]);
     }
@@ -86,12 +86,12 @@ export default (h, node) => {
 
     const href = `/repl/#${hash(files)}`;
 
-    return h(node, "div", { className : [ "repl-code" ] }, [
-        h2("a", { href, className : [ "repl-link" ] }, [
+    return h("div", { className : [ "repl-code" ] }, [
+        h("a", { href, className : [ "repl-link" ] }, [
             "Open in the REPL ▶️",
         ]),
         
-        h2("pre", { className : [ "code" ] }, [
+        h("pre", { className : [ "code" ] }, [
             contents,
         ]),
     ]);

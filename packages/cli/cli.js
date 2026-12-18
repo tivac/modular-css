@@ -5,11 +5,9 @@ import { writeFileSync } from "node:fs";
 import path from "node:path";
 
 import meow from "meow";
-import mkdirp from "mkdirp";
+import { mkdirpSync } from "mkdirp";
 import { glob } from "@modular-css/glob";
 import { json } from "@modular-css/processor/lib/output.js";
-
-import pkg from "./package.json" with { type : "json" };
 
 const cli = meow(`
     Usage
@@ -23,22 +21,14 @@ const cli = meow(`
     --rewrite, -r          Control rewriting of url() references in CSS
     --help                 Show this help
 `, {
-    pkg,
-
-    alias : {
-        dir     : "d",
-        json    : "j",
-        map     : "m",
-        out     : "o",
-        rewrite : "r",
+    importMeta : import.meta,
+    flags : {
+        dir     : { type : "string", shortFlag : "d" },
+        out     : { type : "string", shortFlag : "o" },
+        json    : { type : "string", shortFlag : "j" },
+        map     : { type : "boolean", shortFlag : "m" },
+        rewrite : { type : "boolean", shortFlag : "r", default : true },
     },
-
-    default : {
-        rewrite : true,
-    },
-
-    string  : [ "dir", "out", "json" ],
-    boolean : [ "map", "rewrite", "help" ],
 });
 
 // It's not immediately obvious, but this ends the program too...
@@ -56,7 +46,7 @@ glob({
 .then((processor) => processor.output({ to : cli.flags.out }))
 .then(({ compositions, css }) => {
     if(cli.flags.json) {
-        mkdirp.sync(path.dirname(cli.flags.json));
+        mkdirpSync(path.dirname(cli.flags.json));
         
         writeFileSync(
             cli.flags.json,
@@ -66,7 +56,7 @@ glob({
     }
 
     if(cli.flags.out) {
-        mkdirp.sync(path.dirname(cli.flags.out));
+        mkdirpSync(path.dirname(cli.flags.out));
         
         return writeFileSync(cli.flags.out, css, "utf8");
     }

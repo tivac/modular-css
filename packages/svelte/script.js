@@ -11,7 +11,7 @@ export const extractImport = async ({
     filter,
 // eslint-disable-next-line max-statements -- it's complicated, just deal
 }) => {
-    await init;
+    await init();
 
     const scripts = source.matchAll(scriptRegex);
     let href;
@@ -21,14 +21,14 @@ export const extractImport = async ({
         const { contents } = script.groups;
         const [ imports ] = parse(contents);
     
-        for(const { n : name, ss : start, se : end, d : dynamic } of imports) {
-            if(!filter(name) || dynamic > -1) {
+        for(const { specifier, importStart, importEnd, type } of imports) {
+            if(type !== "static" || !filter(specifier)) {
                 continue;
             }
     
-            const [ details ] = parseImports(contents.substring(start, end));
+            const [ details ] = parseImports(contents.substring(importStart, importEnd));
     
-            href = name;
+            href = specifier;
             ident = details.defaultImport;
     
             break;
