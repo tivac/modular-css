@@ -1,11 +1,14 @@
-const { describe, it } = require("node:test");
+import path from "node:path";
+import { describe, it } from "node:test";
 
-const dedent = require("dedent");
-    
-const Processor = require("@modular-css/processor");
-const namer     = require("@modular-css/test-utils/namer.js");
+import dedent from "dedent";
 
-const aliases = require("../aliases.js");
+import { Processor } from "@modular-css/processor";
+import { namer } from "@modular-css/test-utils/namer.js";
+
+import { aliasResolver as aliases } from "../aliases.js";
+
+const specimen = (file) => path.join(import.meta.dirname, "specimens", file);
 
 describe("@modular-css/path-aliases", () => {
     it("should return a falsey value if a file isn't found", (t) => {
@@ -27,7 +30,7 @@ describe("@modular-css/path-aliases", () => {
 
         t.assert.strictEqual(
             fn(".", "one/one.css"),
-            require.resolve("./specimens/one/one.css"),
+            specimen("one/one.css"),
         );
     });
 
@@ -40,7 +43,7 @@ describe("@modular-css/path-aliases", () => {
 
         t.assert.strictEqual(
             fn(".", "$one/one.css"),
-            require.resolve("./specimens/one/one.css"),
+            specimen("one/one.css"),
         );
     });
 
@@ -55,12 +58,12 @@ describe("@modular-css/path-aliases", () => {
 
         t.assert.strictEqual(
             fn(".", "one/one.css"),
-            require.resolve("./specimens/one/one.css"),
+            specimen("one/one.css"),
         );
 
         t.assert.strictEqual(
             fn(".", "sub/sub.css"),
-            require.resolve("./specimens/one/sub/sub.css"),
+            specimen("one/sub/sub.css"),
         );
     });
 

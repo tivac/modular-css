@@ -1,9 +1,7 @@
-"use strict";
+import resolveFrom from "resolve-from";
+import escape from "escape-string-regexp";
 
-const from = require("resolve-from");
-const escape = require("escape-string-regexp");
-
-module.exports = (opts) => {
+export const aliasResolver = (opts) => {
     const options = {
         __proto__ : null,
         aliases   : {},
@@ -22,7 +20,7 @@ module.exports = (opts) => {
             return false;
         }
 
-        return from.silent(
+        return resolveFrom.silent(
             options.aliases[match.name],
             file.replace(match.search, ".")
         );
