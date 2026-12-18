@@ -2,6 +2,7 @@
   "name": "@modular-css/css-to-js",
   "version": "29.1.8",
   "description": "modular-css powered conversion of CSS to JavaScript",
+  "type": "module",
   "main": "./css-to-js.js",
   "repository": {
     "type": "git",

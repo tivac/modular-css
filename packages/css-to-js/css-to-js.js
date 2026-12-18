@@ -1,13 +1,11 @@
-"use strict";
+import path from "node:path";
 
-const path = require("path");
+import dedent from "dedent";
+import identifierfy from "identifierfy";
+import extend from "just-extend";
 
-const dedent = require("dedent");
-const identifierfy = require("identifierfy");
-const extend = require("just-extend");
-
-const Processor = require("@modular-css/processor");
-const relative = require("@modular-css/processor/lib/relative.js");
+import { fileKey, selectorKey, isFile, isValue, isSelector } from "@modular-css/processor/lib/keys.js";
+import { relative } from "@modular-css/processor/lib/relative.js";
 
 const slash = (file) => file.replace(/\/|\\/g, "/");
 
@@ -24,13 +22,6 @@ const DEFAULTS = {
         warn           : true,
     },
 };
-
-const {
-    selectorKey,
-    isFile,
-    isValue,
-    isSelector,
-} = Processor;
 
 const deconflict = (map, source) => {
     const safe = identifierfy(source);
@@ -56,7 +47,7 @@ const esm = (key, value) => {
 };
 
 // eslint-disable-next-line max-statements -- too hard to split out
-exports.transform = (file, processor, opts = {}) => {
+export const transform = (file, processor, opts = {}) => {
     // Remove processor from opts so just-extend doesn't recurse forever
     const { processor : _optcessor, ..._opts } = opts;
 
@@ -113,11 +104,11 @@ exports.transform = (file, processor, opts = {}) => {
 
     // console.log(id);
     // console.log(graph);
-    // console.log("direct dependencies", graph.directDependenciesOf(Processor.fileKey(id)));
+    // console.log("direct dependencies", graph.directDependenciesOf(fileKey(id)));
 
     // create import statements for all of the selectors & values used in compositions
     /* eslint-disable-next-line max-statements -- this function is long */
-    graph.directDependenciesOf(Processor.fileKey(id)).forEach((depKey) => {
+    graph.directDependenciesOf(fileKey(id)).forEach((depKey) => {
         dependencies.add(depKey);
 
         const data = graph.getNodeData(depKey);

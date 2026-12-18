@@ -1,11 +1,10 @@
-const { describe, it } = require("node:test");
+import { describe, it } from "node:test";
+import path from "node:path";
 
-const path = require("path");
+import dedent from "dedent";
+import { Processor } from "@modular-css/processor";
 
-const dedent = require("dedent");
-const Processor = require("@modular-css/processor");
-
-const { transform } = require("../css-to-js.js");
+import { transform } from "../css-to-js.js";
 
 const root = process.cwd().replace(/\\/g, "/");
 const safe = "<ROOT-DIR>";
@@ -222,9 +221,11 @@ describe("@modular-css/css-to-js", () => {
     it("should generate javascript from composes", async (t) => {
         const processor = new Processor({ resolvers });
 
-        await processor.file(require.resolve("./specimens/composes/custom-first-rule.css"));
+        const file = path.join(import.meta.dirname, "specimens/composes/custom-first-rule.css");
 
-        const { code } = transform(require.resolve("./specimens/composes/custom-first-rule.css"), processor);
+        await processor.file(file);
+
+        const { code } = transform(file, processor);
 
         t.assert.snapshot(code, { serializers });
     });
@@ -232,9 +233,11 @@ describe("@modular-css/css-to-js", () => {
     it("should generate javascript from multiple composes", async (t) => {
         const processor = new Processor({ resolvers });
 
-        await processor.file(require.resolve("./specimens/composes/custom-between-rules.css"));
+        const file = path.join(import.meta.dirname, "specimens/composes/custom-between-rules.css");
 
-        const { code } = transform(require.resolve("./specimens/composes/custom-between-rules.css"), processor);
+        await processor.file(file);
+
+        const { code } = transform(file, processor);
 
         t.assert.snapshot(code, { serializers });
     });
@@ -242,9 +245,11 @@ describe("@modular-css/css-to-js", () => {
     it("should generate javascript with var variable statements", async (t) => {
         const processor = new Processor({ resolvers });
 
-        await processor.file(require.resolve("./specimens/simple.css"));
+        const file = path.join(import.meta.dirname, "specimens/simple.css");
 
-        const { code } = transform(require.resolve("./specimens/simple.css"), processor, { variableDeclaration : "var" });
+        await processor.file(file);
+
+        const { code } = transform(file, processor, { variableDeclaration : "var" });
 
         t.assert.snapshot(code, { serializers });
     });
