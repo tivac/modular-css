@@ -2,6 +2,7 @@
   "name": "@modular-css/cli",
   "version": "29.0.10",
   "description": "CLI for modular-css",
+  "type": "module",
   "main": "./cli.js",
   "bin": {
     "modular-css": "cli.js"

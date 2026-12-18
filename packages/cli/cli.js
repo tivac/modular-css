@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 /* eslint-disable no-console -- CLIs can write to console! */
-"use strict";
 
-const fs   = require("fs");
-const path = require("path");
+import { writeFileSync } from "node:fs";
+import path from "node:path";
 
-const mkdirp = require("mkdirp");
-const glob = require("@modular-css/glob");
-const output = require("@modular-css/processor/lib/output.js");
+import meow from "meow";
+import mkdirp from "mkdirp";
+import { glob } from "@modular-css/glob";
+import { json } from "@modular-css/processor/lib/output.js";
 
-const cli = require("meow")(`
+import pkg from "./package.json" with { type : "json" };
+
+const cli = meow(`
     Usage
     $ modular-css [options] <glob>...
 
@@ -21,6 +23,8 @@ const cli = require("meow")(`
     --rewrite, -r          Control rewriting of url() references in CSS
     --help                 Show this help
 `, {
+    pkg,
+
     alias : {
         dir     : "d",
         json    : "j",
@@ -54,11 +58,9 @@ glob({
     if(cli.flags.json) {
         mkdirp.sync(path.dirname(cli.flags.json));
         
-        const json = output.json(compositions);
-
-        fs.writeFileSync(
+        writeFileSync(
             cli.flags.json,
-            JSON.stringify(json, null, 4),
+            JSON.stringify(json(compositions), null, 4),
             "utf8"
         );
     }
@@ -66,7 +68,7 @@ glob({
     if(cli.flags.out) {
         mkdirp.sync(path.dirname(cli.flags.out));
         
-        return fs.writeFileSync(cli.flags.out, css, "utf8");
+        return writeFileSync(cli.flags.out, css, "utf8");
     }
 
     return process.stdout.write(`${css}\n`);

@@ -1,14 +1,17 @@
-const { describe, it } = require("node:test");
+import path from "node:path";
+import { describe, it } from "node:test";
 
-const tester = require("cli-tester");
+import tester from "cli-tester";
+import shell from "shelljs";
 
-const read = require("@modular-css/test-utils/read.js")(__dirname);
-const { stringSerializer } = require("@modular-css/test-utils/snapshot-serializers.js");
+import { reader } from "@modular-css/test-utils/read.js";
+import { stringSerializer } from "@modular-css/test-utils/snapshot-serializers.js";
 
-const cli = require.resolve("../cli.js");
+const read = reader(import.meta.dirname);
+const cli = path.join(import.meta.dirname, "../cli.js");
 
 describe("@modular-css/cli", () => {
-    require("shelljs").rm("-rf", "./packages/cli/test/output");
+    shell.rm("-rf", "./packages/cli/test/output");
 
     it("should show help with no args", async (t) => {
         const out = await tester(
