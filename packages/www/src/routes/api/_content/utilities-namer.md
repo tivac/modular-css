@@ -30,11 +30,10 @@ import { rollup } from "rollup";
 import { mcssRollupPlugin } from "@modular-css/rollup";
 import { shortnames } from "@modular-css/shortnames";
 
-rollup({
-    entry   : "./index.js",
+const bundle = await rollup({
+    input   : "./index.js",
     plugins : [
         mcssRollupPlugin({
-            css   : "./gen/index.css",
             namer : shortnames()
         })
     ]

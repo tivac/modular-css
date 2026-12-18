@@ -49,8 +49,8 @@ import { mcssRollupPlugin } from "@modular-css/rollup";
 export default {
     input   : "./index.js",
     output  : {
-        dest    : "./gen/bundle.js",
-        format  : "umd"
+        file   : "./gen/bundle.js",
+        format : "es"
     },
     plugins : [
         mcssRollupPlugin()
@@ -92,10 +92,6 @@ console.log(css.$values); // { error : "red" }
 ```
 
 ## Options
-
-### `common`
-
-File name to use in case there are any CSS dependencies that appear in multiple bundles. Defaults to "common.css".
 
 ### `dev`
 

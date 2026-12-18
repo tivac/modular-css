@@ -1,6 +1,6 @@
 ### rollup
 
-[Rollup](https://rollupjs.org) support for modular-css is provided by the `@modular-css/rollup package`.
+[Rollup](https://rollupjs.org) support for modular-css is provided by the `@modular-css/rollup` package.
 
 #### Install
 
@@ -32,8 +32,8 @@ import { mcssRollupPlugin } from "@modular-css/rollup";
 export default {
     input   : "./index.js",
     output  : {
-        dest    : "./gen/bundle.js",
-        format  : "umd"
+        file   : "./gen/bundle.js",
+        format : "es"
     },
     plugins : [
         mcssRollupPlugin()

@@ -1,8 +1,6 @@
 ### sveltekit
 
-[SvelteKit](https://kit.svelte.dev/) support for modular-css is provided by `@modular-css/vite` (since SvelteKit is powered by vite).
-
-**NOTE**: To work around vite's built-in CSS handling you will need to use a file extension other than `.css` for modular-css files. The default for this plugin is `.mcss`, but you can use [`include`](#bundlers-vite-options-includeexclude) to change that.
+Use `@modular-css/vite` with [SvelteKit](https://svelte.dev/docs/kit). Name your stylesheets `.mcss` so Vite leaves `.css` files to its built-in CSS handling. You can change the extension with [`include`](#bundlers-vite-options-includeexclude).
 
 #### Install
 
@@ -12,29 +10,40 @@
 
 #### Usage
 
+Add `mcssVitePlugin()` alongside `sveltekit()` in your existing Vite config.
+
 ```javascript
-// svelte.config.js
-import adapter from '@sveltejs/adapter-auto';
+// vite.config.js
+import { sveltekit } from "@sveltejs/kit/vite";
+import { defineConfig } from "vite";
 import { mcssVitePlugin } from "@modular-css/vite";
 
-/** @type {import('@sveltejs/kit').Config} */
-const config = {
-    kit : {
-        adapter : adapter(),
-    
-        // Add mcss vite plugin to the underlying vite instance
-        vite : {
-            plugins : [
-                mcssVitePlugin(),
-            ]
-        },
-    },
-};
-
-export default config;
+export default defineConfig({
+    plugins : [
+        sveltekit(),
+        mcssVitePlugin(),
+    ],
+});
 ```
 
-If you'd like to use the [modular-css svelte preprocessor](#other-tools-svelte-preprocessor) with SvelteKit (and you definitely should because it'll make your site faster) you can use the instructions for [`@modular-css/svelte` with `vite`](#other-tools-svelte-preprocessor-usage-via-vite).
+To use the [Svelte preprocessor](#other-tools-svelte-preprocessor) with SvelteKit 3, install `@modular-css/svelte` and share its processor with the Vite plugin:
+
+```javascript
+// vite.config.js
+import { sveltekit } from "@sveltejs/kit/vite";
+import { defineConfig } from "vite";
+import { mcssSveltePlugin } from "@modular-css/svelte";
+import { mcssVitePlugin } from "@modular-css/vite";
+
+const { preprocess, processor } = mcssSveltePlugin({ include : /\.mcss$/i });
+
+export default defineConfig({
+    plugins : [
+        sveltekit({ preprocess }),
+        mcssVitePlugin({ processor }),
+    ],
+});
+```
 
 #### Options
 

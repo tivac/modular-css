@@ -33,7 +33,7 @@ const module = await Promise.all([
 
 This plugin does not yet do everything for you instantly and perfectly. Maybe someday! Here's a list of current limitations:
 
-- Only supports some of the rollup output [`format`](https://rollupjs.org/guide/en#output-format) values.
+- Only supports some of the rollup output [`format`](https://rollupjs.org/configuration-options/#output-format) values.
     - Currently `es`, `esm`, `amd`, and `system`.
 - Doesn't dynamically add the `loader` option into the module so it can be inlined or extracted by rollup.
     - It's just injected at the top of the module scope, so you can't depend on packaging yet. Can't be injected earlier because the full module dependency tree & chunks must be known first.
@@ -42,6 +42,8 @@ This plugin does not yet do everything for you instantly and perfectly. Maybe so
     - This would be straightforward, just not implemented yet. A PR would be very welcome!
 
 ## Usage
+
+These examples assume a global `lazyload` function that returns a promise when the stylesheet loads.
 
 ### API
 
@@ -55,7 +57,7 @@ const bundle = await rollup({
     plugins : [
         mcssRollupPlugin(),
         mcssRollupRewriterPlugin({
-            loadfn : "...",
+            loadfn : "lazyload",
         }),
     ],
 });
@@ -70,13 +72,13 @@ import { mcssRollupRewriterPlugin } from "@modular-css/rollup-rewriter";
 export default {
     input   : "./index.js",
     output  : {
-        dest    : "./gen/bundle.js",
-        format  : "umd"
+        dir    : "./gen",
+        format : "es"
     },
     plugins : [
         mcssRollupPlugin(),
         mcssRollupRewriterPlugin({
-            loadfn : "...",
+            loadfn : "lazyload",
         }),
     ],
 };
