@@ -32,6 +32,19 @@ describe("@modular-css/cli", () => {
         t.assert.snapshot(out.stdout, { serializers : stringSerializer });
     });
 
+    for(const [ flag, dir ] of [
+        [ "--dir", "./packages/cli/test/specimens" ],
+        [ "-d", path.join(import.meta.dirname, "specimens") ],
+    ]) {
+        it(`should search relative to ${flag}`, async (t) => {
+            const out = await tester(cli, flag, dir, "simple.css");
+
+            t.assert.strictEqual(out.code, 0);
+            t.assert.ok(out.stdout.startsWith("/* simple.css */"));
+            t.assert.match(out.stdout, /color: red/);
+        });
+    }
+
     it("should support outputting to a file (--out)", async (t) => {
         const out = await tester(
             cli,

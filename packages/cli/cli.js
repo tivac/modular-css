@@ -35,10 +35,14 @@ if(!cli.input.length) {
     cli.showHelp();
 }
 
+// Processor expects cwd but CLI takes --dir, so translate
+const { dir : cwd } = cli.flags;
+
 glob({
     __proto__ : null,
 
     ...cli.flags,
+    cwd,
     
     search : cli.input,
 })
