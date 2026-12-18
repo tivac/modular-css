@@ -31,7 +31,6 @@
   "dependencies": {
     "@modular-css/glob": "^29.0.10",
     "@modular-css/processor": "^29.3.3",
-    "meow": "^14.1.0",
-    "mkdirp": "^3.0.1"
+    "meow": "^14.1.0"
   }
 }

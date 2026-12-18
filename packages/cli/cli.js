@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /* eslint-disable no-console -- CLIs can write to console! */
 
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import meow from "meow";
-import { mkdirpSync } from "mkdirp";
 import { glob } from "@modular-css/glob";
 import { json } from "@modular-css/processor/lib/output.js";
 
@@ -46,7 +45,7 @@ glob({
 .then((processor) => processor.output({ to : cli.flags.out }))
 .then(({ compositions, css }) => {
     if(cli.flags.json) {
-        mkdirpSync(path.dirname(cli.flags.json));
+        mkdirSync(path.dirname(cli.flags.json), { recursive : true });
         
         writeFileSync(
             cli.flags.json,
@@ -56,7 +55,7 @@ glob({
     }
 
     if(cli.flags.out) {
-        mkdirpSync(path.dirname(cli.flags.out));
+        mkdirSync(path.dirname(cli.flags.out), { recursive : true });
         
         return writeFileSync(cli.flags.out, css, "utf8");
     }
